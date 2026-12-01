@@ -1,0 +1,198 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1980" height="1730" viewBox="0 0 1980 1730" role="img" aria-labelledby="title desc">
+<title id="title">Fluxo Financeiro — diagrama de implantação C4</title><desc id="desc">Proposta revisável: dispositivo pessoal, Cloudflare Free, canal PicPay condicionado e Bradesco independente. Nenhum recurso publicado.</desc>
+<rect width="1980" height="1730" fill="white"/>
+<rect x="0" y="0" width="1980" height="14" rx="0" fill="#15384B" stroke="none" stroke-width="1"/>
+<text x="55" y="44" dominant-baseline="text-before-edge" text-anchor="start" font-family="Arial,sans-serif" font-size="24" font-weight="700" fill="#247C62">FLUXO FINANCEIRO</text>
+<text x="55" y="89" dominant-baseline="text-before-edge" text-anchor="start" font-family="Arial,sans-serif" font-size="39" font-weight="700" fill="#18334D">Diagrama de implantação · C4</text>
+<text x="55" y="148" dominant-baseline="text-before-edge" text-anchor="start" font-family="Arial,sans-serif" font-size="24" font-weight="400" fill="#486078">Escopo pessoal · ciclo 9 / 10 / 11 · um usuário · sem cache de aplicação</text>
+<rect x="55" y="197" width="570" height="34" rx="5" fill="#FFF5E8" stroke="#D5DEE8" stroke-width="1"/>
+<text x="340.0" y="205" dominant-baseline="text-before-edge" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#E97919">PROPOSTA PARA REVISÃO · NADA PUBLICADO</text>
+<rect x="58" y="295" width="385" height="1020" rx="15" fill="#E8ECF0" stroke="none" stroke-width="1"/>
+<rect x="55" y="290" width="385" height="1020" rx="15" fill="#F0F6FD" stroke="#2677DE" stroke-width="1"/>
+<text x="79" y="312" dominant-baseline="text-before-edge" text-anchor="start" font-family="Arial,sans-serif" font-size="28" font-weight="700" fill="#2677DE">Dispositivo pessoal</text>
+<text x="79" y="352" dominant-baseline="text-before-edge" text-anchor="start" font-family="Arial,sans-serif" font-size="20" font-weight="400" fill="#2677DE">Nó cliente · Pedro</text>
+<polyline points="79,392 416,392" fill="none" stroke="#2677DE" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="513" y="295" width="920" height="1020" rx="15" fill="#E8ECF0" stroke="none" stroke-width="1"/>
+<rect x="510" y="290" width="920" height="1020" rx="15" fill="#EFF8F4" stroke="#247C62" stroke-width="1"/>
+<text x="534" y="312" dominant-baseline="text-before-edge" text-anchor="start" font-family="Arial,sans-serif" font-size="28" font-weight="700" fill="#247C62">Cloudflare · plano Free a validar</text>
+<text x="534" y="352" dominant-baseline="text-before-edge" text-anchor="start" font-family="Arial,sans-serif" font-size="20" font-weight="400" fill="#247C62">Ambiente proposto · conta pessoal e cotas a conferir</text>
+<polyline points="534,392 1406,392" fill="none" stroke="#247C62" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1503" y="295" width="425" height="1020" rx="15" fill="#E8ECF0" stroke="none" stroke-width="1"/>
+<rect x="1500" y="290" width="425" height="1020" rx="15" fill="#FFF7EE" stroke="#E97919" stroke-width="1"/>
+<text x="1524" y="312" dominant-baseline="text-before-edge" text-anchor="start" font-family="Arial,sans-serif" font-size="28" font-weight="700" fill="#E97919">Serviços financeiros</text>
+<text x="1524" y="352" dominant-baseline="text-before-edge" text-anchor="start" font-family="Arial,sans-serif" font-size="20" font-weight="400" fill="#E97919">Externos · acesso não comprovado</text>
+<polyline points="1524,392 1901,392" fill="none" stroke="#E97919" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="83" y="460" width="335" height="380" rx="12" fill="#E7EDF2" stroke="none" stroke-width="1"/>
+<rect x="80" y="455" width="335" height="380" rx="12" fill="#FFFFFF" stroke="#2677DE" stroke-width="1"/>
+<rect x="80" y="467" width="5" height="356" rx="0" fill="#2677DE" stroke="none" stroke-width="1"/>
+<text x="100" y="475" dominant-baseline="text-before-edge" text-anchor="start" font-family="Arial,sans-serif" font-size="25" font-weight="700" fill="#2677DE">Painel privado</text>
+<text x="100" y="509" dominant-baseline="text-before-edge" text-anchor="start" font-family="Arial,sans-serif" font-size="17" font-weight="400" fill="#486078">Navegador · HTML / CSS / JS</text>
+<polyline points="100,534 395,534" fill="none" stroke="#D7E1E9" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="100" y="543" dominant-baseline="text-before-edge" text-anchor="start" font-family="Arial,sans-serif" font-size="21" font-weight="400" fill="#18334D">Limite como alvo; saldo do</text>
+<text x="100" y="570" dominant-baseline="text-before-edge" text-anchor="start" font-family="Arial,sans-serif" font-size="21" font-weight="400" fill="#18334D">cofrinho e valor resgatável</text>
+<text x="100" y="597" dominant-baseline="text-before-edge" text-anchor="start" font-family="Arial,sans-serif" font-size="21" font-weight="400" fill="#18334D">separados.</text>
+<text x="100" y="637" dominant-baseline="text-before-edge" text-anchor="start" font-family="Arial,sans-serif" font-size="21" font-weight="400" fill="#18334D">Fatura, saldo restante e</text>
+<text x="100" y="664" dominant-baseline="text-before-edge" text-anchor="start" font-family="Arial,sans-serif" font-size="21" font-weight="400" fill="#18334D">pendências do ciclo.</text>
+<text x="100" y="704" dominant-baseline="text-before-edge" text-anchor="start" font-family="Arial,sans-serif" font-size="21" font-weight="400" fill="#18334D">Sessão de Pedro; sem</text>
+<text x="100" y="731" dominant-baseline="text-before-edge" text-anchor="start" font-family="Arial,sans-serif" font-size="21" font-weight="400" fill="#18334D">segredos bancários no cliente.</text>
+<rect x="83" y="1005" width="335" height="250" rx="12" fill="#E7EDF2" stroke="none" stroke-width="1"/>
+<rect x="80" y="1000" width="335" height="250" rx="12" fill="#FFFFFF" stroke="#2677DE" stroke-width="1"/>
+<rect x="80" y="1012" width="5" height="226" rx="0" fill="#2677DE" stroke="none" stroke-width="1"/>
+<text x="100" y="1020" dominant-baseline="text-before-edge" text-anchor="start" font-family="Arial,sans-serif" font-size="25" font-weight="700" fill="#2677DE">Conferência de Pedro</text>
+<text x="100" y="1054" dominant-baseline="text-before-edge" text-anchor="start" font-family="Arial,sans-serif" font-size="17" font-weight="400" fill="#486078">Apps oficiais · fluxo assistido</text>
+<polyline points="100,1079 395,1079" fill="none" stroke="#D7E1E9" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="100" y="1088" dominant-baseline="text-before-edge" text-anchor="start" font-family="Arial,sans-serif" font-size="21" font-weight="400" fill="#18334D">Operações fora do painel</text>
+<text x="100" y="1115" dominant-baseline="text-before-edge" text-anchor="start" font-family="Arial,sans-serif" font-size="21" font-weight="400" fill="#18334D">enquanto não houver canal</text>
+<text x="100" y="1142" dominant-baseline="text-before-edge" text-anchor="start" font-family="Arial,sans-serif" font-size="21" font-weight="400" fill="#18334D">oficial autorizado.</text>
+<rect x="543" y="435" width="860" height="145" rx="12" fill="#E7EDF2" stroke="none" stroke-width="1"/>
+<rect x="540" y="430" width="860" height="145" rx="12" fill="#FFFFFF" stroke="#247C62" stroke-width="1"/>
+<rect x="540" y="442" width="5" height="121" rx="0" fill="#247C62" stroke="none" stroke-width="1"/>
+<text x="560" y="450" dominant-baseline="text-before-edge" text-anchor="start" font-family="Arial,sans-serif" font-size="25" font-weight="700" fill="#247C62">Interface estática</text>
+<text x="560" y="484" dominant-baseline="text-before-edge" text-anchor="start" font-family="Arial,sans-serif" font-size="17" font-weight="400" fill="#486078">Static Assets · artefato de interface</text>
+<polyline points="560,509 1380,509" fill="none" stroke="#D7E1E9" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="560" y="518" dominant-baseline="text-before-edge" text-anchor="start" font-family="Arial,sans-serif" font-size="21" font-weight="400" fill="#18334D">Sem dados financeiros nos arquivos; a página não concede acesso à API.</text>
+<rect x="543" y="695" width="860" height="260" rx="12" fill="#E7EDF2" stroke="none" stroke-width="1"/>
+<rect x="540" y="690" width="860" height="260" rx="12" fill="#FFFFFF" stroke="#247C62" stroke-width="1"/>
+<rect x="540" y="702" width="5" height="236" rx="0" fill="#247C62" stroke="none" stroke-width="1"/>
+<text x="560" y="710" dominant-baseline="text-before-edge" text-anchor="start" font-family="Arial,sans-serif" font-size="25" font-weight="700" fill="#247C62">API e regras do ciclo</text>
+<text x="560" y="744" dominant-baseline="text-before-edge" text-anchor="start" font-family="Arial,sans-serif" font-size="17" font-weight="400" fill="#486078">Worker · TypeScript como candidato</text>
+<polyline points="560,769 1380,769" fill="none" stroke="#D7E1E9" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="560" y="778" dominant-baseline="text-before-edge" text-anchor="start" font-family="Arial,sans-serif" font-size="21" font-weight="400" fill="#18334D">Sessão privada e autorização por rota; provedor de identidade a comprovar.</text>
+<text x="560" y="818" dominant-baseline="text-before-edge" text-anchor="start" font-family="Arial,sans-serif" font-size="21" font-weight="400" fill="#18334D">Dia 9: alvo pelo limite; dia 11: restante após liquidação confirmada.</text>
+<text x="560" y="858" dominant-baseline="text-before-edge" text-anchor="start" font-family="Arial,sans-serif" font-size="21" font-weight="400" fill="#18334D">Adaptador PicPay de leitura condicionado ao suporte oficial. Sem aporte/resgate</text>
+<text x="560" y="885" dominant-baseline="text-before-edge" text-anchor="start" font-family="Arial,sans-serif" font-size="21" font-weight="400" fill="#18334D">automático nesta etapa.</text>
+<rect x="543" y="1095" width="405" height="180" rx="12" fill="#E7EDF2" stroke="none" stroke-width="1"/>
+<rect x="540" y="1090" width="405" height="180" rx="12" fill="#FFFFFF" stroke="#7854A5" stroke-width="1"/>
+<rect x="540" y="1102" width="5" height="156" rx="0" fill="#7854A5" stroke="none" stroke-width="1"/>
+<text x="560" y="1110" dominant-baseline="text-before-edge" text-anchor="start" font-family="Arial,sans-serif" font-size="25" font-weight="700" fill="#7854A5">Estado do ciclo</text>
+<text x="560" y="1144" dominant-baseline="text-before-edge" text-anchor="start" font-family="Arial,sans-serif" font-size="17" font-weight="400" fill="#486078">D1 Free · candidato, não criado</text>
+<polyline points="560,1169 925,1169" fill="none" stroke="#D7E1E9" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="560" y="1178" dominant-baseline="text-before-edge" text-anchor="start" font-family="Arial,sans-serif" font-size="21" font-weight="400" fill="#18334D">Pendências, confirmações e</text>
+<text x="560" y="1205" dominant-baseline="text-before-edge" text-anchor="start" font-family="Arial,sans-serif" font-size="21" font-weight="400" fill="#18334D">unicidade. Persistência, não cache.</text>
+<rect x="998" y="1095" width="405" height="180" rx="12" fill="#E7EDF2" stroke="none" stroke-width="1"/>
+<rect x="995" y="1090" width="405" height="180" rx="12" fill="#FFFFFF" stroke="#7854A5" stroke-width="1"/>
+<rect x="995" y="1102" width="5" height="156" rx="0" fill="#7854A5" stroke="none" stroke-width="1"/>
+<text x="1015" y="1110" dominant-baseline="text-before-edge" text-anchor="start" font-family="Arial,sans-serif" font-size="25" font-weight="700" fill="#7854A5">Credenciais oficiais</text>
+<text x="1015" y="1144" dominant-baseline="text-before-edge" text-anchor="start" font-family="Arial,sans-serif" font-size="17" font-weight="400" fill="#486078">Secrets · somente se exigidas</text>
+<polyline points="1015,1169 1380,1169" fill="none" stroke="#D7E1E9" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1015" y="1178" dominant-baseline="text-before-edge" text-anchor="start" font-family="Arial,sans-serif" font-size="21" font-weight="400" fill="#18334D">No backend; nunca no GitHub ou</text>
+<text x="1015" y="1205" dominant-baseline="text-before-edge" text-anchor="start" font-family="Arial,sans-serif" font-size="21" font-weight="400" fill="#18334D">navegador. Protocolo a validar.</text>
+<rect x="1528" y="435" width="375" height="200" rx="12" fill="#E7EDF2" stroke="none" stroke-width="1"/>
+<rect x="1525" y="430" width="375" height="200" rx="12" fill="#FFFFFF" stroke="#E97919" stroke-width="1"/>
+<rect x="1525" y="442" width="5" height="176" rx="0" fill="#E97919" stroke="none" stroke-width="1"/>
+<text x="1545" y="450" dominant-baseline="text-before-edge" text-anchor="start" font-family="Arial,sans-serif" font-size="25" font-weight="700" fill="#E97919">App PicPay</text>
+<text x="1545" y="484" dominant-baseline="text-before-edge" text-anchor="start" font-family="Arial,sans-serif" font-size="17" font-weight="400" fill="#486078">Canal usado por Pedro</text>
+<polyline points="1545,509 1880,509" fill="none" stroke="#D7E1E9" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1545" y="518" dominant-baseline="text-before-edge" text-anchor="start" font-family="Arial,sans-serif" font-size="21" font-weight="400" fill="#18334D">Conferência e operações</text>
+<text x="1545" y="545" dominant-baseline="text-before-edge" text-anchor="start" font-family="Arial,sans-serif" font-size="21" font-weight="400" fill="#18334D">assistidas; sem automação de</text>
+<text x="1545" y="572" dominant-baseline="text-before-edge" text-anchor="start" font-family="Arial,sans-serif" font-size="21" font-weight="400" fill="#18334D">tela.</text>
+<rect x="1528" y="745" width="375" height="280" rx="12" fill="#E7EDF2" stroke="none" stroke-width="1"/>
+<rect x="1525" y="740" width="375" height="280" rx="12" fill="#FFFFFF" stroke="#E97919" stroke-width="1"/>
+<rect x="1525" y="752" width="5" height="256" rx="0" fill="#E97919" stroke="none" stroke-width="1"/>
+<text x="1545" y="760" dominant-baseline="text-before-edge" text-anchor="start" font-family="Arial,sans-serif" font-size="25" font-weight="700" fill="#E97919">Canal oficial PicPay</text>
+<text x="1545" y="794" dominant-baseline="text-before-edge" text-anchor="start" font-family="Arial,sans-serif" font-size="17" font-weight="400" fill="#486078">HTTPS / MCP · condicionado</text>
+<polyline points="1545,819 1880,819" fill="none" stroke="#D7E1E9" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1545" y="828" dominant-baseline="text-before-edge" text-anchor="start" font-family="Arial,sans-serif" font-size="21" font-weight="400" fill="#18334D">Saldo, cofrinhos e faturas</text>
+<text x="1545" y="855" dominant-baseline="text-before-edge" text-anchor="start" font-family="Arial,sans-serif" font-size="21" font-weight="400" fill="#18334D">documentados.</text>
+<text x="1545" y="895" dominant-baseline="text-before-edge" text-anchor="start" font-family="Arial,sans-serif" font-size="21" font-weight="400" fill="#18334D">Limite máximo, resgatável e</text>
+<text x="1545" y="922" dominant-baseline="text-before-edge" text-anchor="start" font-family="Arial,sans-serif" font-size="21" font-weight="400" fill="#18334D">autorização de cliente a provar.</text>
+<rect x="1528" y="1105" width="375" height="190" rx="12" fill="#E7EDF2" stroke="none" stroke-width="1"/>
+<rect x="1525" y="1100" width="375" height="190" rx="12" fill="#FFFFFF" stroke="#E97919" stroke-width="1"/>
+<rect x="1525" y="1112" width="5" height="166" rx="0" fill="#E97919" stroke="none" stroke-width="1"/>
+<text x="1545" y="1120" dominant-baseline="text-before-edge" text-anchor="start" font-family="Arial,sans-serif" font-size="25" font-weight="700" fill="#E97919">App Bradesco</text>
+<text x="1545" y="1154" dominant-baseline="text-before-edge" text-anchor="start" font-family="Arial,sans-serif" font-size="17" font-weight="400" fill="#486078">Independente do Worker</text>
+<polyline points="1545,1179 1880,1179" fill="none" stroke="#D7E1E9" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1545" y="1188" dominant-baseline="text-before-edge" text-anchor="start" font-family="Arial,sans-serif" font-size="21" font-weight="400" fill="#18334D">Pagamento/Pix por Pedro. Sem</text>
+<text x="1545" y="1215" dominant-baseline="text-before-edge" text-anchor="start" font-family="Arial,sans-serif" font-size="21" font-weight="400" fill="#18334D">direção de transferência</text>
+<text x="1545" y="1242" dominant-baseline="text-before-edge" text-anchor="start" font-family="Arial,sans-serif" font-size="21" font-weight="400" fill="#18334D">presumida.</text>
+<polyline points="440,500 510,500" fill="none" stroke="#2677DE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="500.0959726210839,506.7757096807404 510,500 500.0959726210839,493.2242903192596" fill="none" stroke="#2677DE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="475" y="465" dominant-baseline="text-before-edge" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" font-weight="700" fill="#2677DE">HTTPS</text>
+<polyline points="440,765 510,765" fill="none" stroke="#2677DE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="500.0959726210839,771.7757096807404 510,765 500.0959726210839,758.2242903192596" fill="none" stroke="#2677DE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="475" y="731" dominant-baseline="text-before-edge" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" font-weight="700" fill="#2677DE">API</text>
+<text x="970" y="623" dominant-baseline="text-before-edge" text-anchor="middle" font-family="Arial,sans-serif" font-size="21" font-weight="700" fill="#247C62">Dados privados somente na API · sem cache financeiro</text>
+<polyline points="1428.0,835.0 1438.0,835.0" fill="none" stroke="#E97919" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1446.0,835.0 1456.0,835.0" fill="none" stroke="#E97919" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1464.0,835.0 1474.0,835.0" fill="none" stroke="#E97919" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1482.0,835.0 1492.0,835.0" fill="none" stroke="#E97919" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1490.9213082359936,841.2110672073454 1500,835 1490.9213082359936,828.7889327926546" fill="none" stroke="#E97919" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1465" y="798" dominant-baseline="text-before-edge" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" font-weight="700" fill="#E97919">HTTPS*</text>
+<polyline points="742,950 742,1090" fill="none" stroke="#7854A5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="735.2242903192596,1080.0959726210838 742,1090 748.7757096807404,1080.0959726210838" fill="none" stroke="#7854A5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="835" y="1005" dominant-baseline="text-before-edge" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" font-weight="700" fill="#7854A5">Binding interno</text>
+<polyline points="1197,950 1197,1090" fill="none" stroke="#7854A5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1190.2242903192596,1080.0959726210838 1197,1090 1203.7757096807404,1080.0959726210838" fill="none" stroke="#7854A5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1300" y="1005" dominant-baseline="text-before-edge" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" font-weight="700" fill="#7854A5">Backend</text>
+<rect x="58" y="1400" width="590" height="190" rx="12" fill="#E7EDF2" stroke="none" stroke-width="1"/>
+<rect x="55" y="1395" width="590" height="190" rx="12" fill="#F0F8F4" stroke="#247C62" stroke-width="1"/>
+<rect x="55" y="1407" width="5" height="166" rx="0" fill="#247C62" stroke="none" stroke-width="1"/>
+<text x="75" y="1415" dominant-baseline="text-before-edge" text-anchor="start" font-family="Arial,sans-serif" font-size="25" font-weight="700" fill="#247C62">Cloudflare · agendador futuro</text>
+<text x="75" y="1449" dominant-baseline="text-before-edge" text-anchor="start" font-family="Arial,sans-serif" font-size="17" font-weight="400" fill="#486078">Cron Triggers · UTC</text>
+<polyline points="75,1474 625,1474" fill="none" stroke="#D7E1E9" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="75" y="1483" dominant-baseline="text-before-edge" text-anchor="start" font-family="Arial,sans-serif" font-size="21" font-weight="400" fill="#18334D">Avalia datas locais e consultas autorizadas.</text>
+<text x="75" y="1523" dominant-baseline="text-before-edge" text-anchor="start" font-family="Arial,sans-serif" font-size="21" font-weight="400" fill="#18334D">Sem cron ativo; não autoriza movimentação.</text>
+<polyline points="645.0,1487.0 655.0,1487.0" fill="none" stroke="#247C62" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="663.0,1487.0 673.0,1487.0" fill="none" stroke="#247C62" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="681.0,1487.0 685.0,1487.0" fill="none" stroke="#247C62" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="685.0,1487.0 685.0,1477.0" fill="none" stroke="#247C62" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="685.0,1469.0 685.0,1459.0" fill="none" stroke="#247C62" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="685.0,1451.0 685.0,1441.0" fill="none" stroke="#247C62" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="685.0,1433.0 685.0,1423.0" fill="none" stroke="#247C62" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="685.0,1415.0 685.0,1405.0" fill="none" stroke="#247C62" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="685.0,1397.0 685.0,1387.0" fill="none" stroke="#247C62" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="685.0,1379.0 685.0,1369.0" fill="none" stroke="#247C62" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="685.0,1361.0 685.0,1351.0" fill="none" stroke="#247C62" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="685.0,1343.0 685.0,1333.0" fill="none" stroke="#247C62" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="685.0,1330.0 695.0,1330.0" fill="none" stroke="#247C62" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="703.0,1330.0 713.0,1330.0" fill="none" stroke="#247C62" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="721.0,1330.0 731.0,1330.0" fill="none" stroke="#247C62" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="739.0,1330.0 749.0,1330.0" fill="none" stroke="#247C62" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="757.0,1330.0 767.0,1330.0" fill="none" stroke="#247C62" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="775.0,1330.0 785.0,1330.0" fill="none" stroke="#247C62" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="793.0,1330.0 803.0,1330.0" fill="none" stroke="#247C62" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="811.0,1330.0 821.0,1330.0" fill="none" stroke="#247C62" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="829.0,1330.0 839.0,1330.0" fill="none" stroke="#247C62" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="847.0,1330.0 857.0,1330.0" fill="none" stroke="#247C62" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="865.0,1330.0 875.0,1330.0" fill="none" stroke="#247C62" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="883.0,1330.0 893.0,1330.0" fill="none" stroke="#247C62" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="901.0,1330.0 911.0,1330.0" fill="none" stroke="#247C62" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="919.0,1330.0 929.0,1330.0" fill="none" stroke="#247C62" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="937.0,1330.0 947.0,1330.0" fill="none" stroke="#247C62" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="955.0,1330.0 965.0,1330.0" fill="none" stroke="#247C62" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="970.0,1330.0 970.0,1320.0" fill="none" stroke="#247C62" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="970.0,1312.0 970.0,1302.0" fill="none" stroke="#247C62" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="970.0,1294.0 970.0,1284.0" fill="none" stroke="#247C62" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="970.0,1276.0 970.0,1266.0" fill="none" stroke="#247C62" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="970.0,1258.0 970.0,1248.0" fill="none" stroke="#247C62" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="970.0,1240.0 970.0,1230.0" fill="none" stroke="#247C62" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="970.0,1222.0 970.0,1212.0" fill="none" stroke="#247C62" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="970.0,1204.0 970.0,1194.0" fill="none" stroke="#247C62" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="970.0,1186.0 970.0,1176.0" fill="none" stroke="#247C62" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="970.0,1168.0 970.0,1158.0" fill="none" stroke="#247C62" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="970.0,1150.0 970.0,1140.0" fill="none" stroke="#247C62" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="970.0,1132.0 970.0,1122.0" fill="none" stroke="#247C62" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="970.0,1114.0 970.0,1104.0" fill="none" stroke="#247C62" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="970.0,1096.0 970.0,1086.0" fill="none" stroke="#247C62" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="970.0,1078.0 970.0,1068.0" fill="none" stroke="#247C62" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="970.0,1060.0 970.0,1050.0" fill="none" stroke="#247C62" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="970.0,1042.0 970.0,1032.0" fill="none" stroke="#247C62" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="970.0,1024.0 970.0,1014.0" fill="none" stroke="#247C62" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="970.0,1006.0 970.0,996.0" fill="none" stroke="#247C62" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="970.0,988.0 970.0,978.0" fill="none" stroke="#247C62" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="970.0,970.0 970.0,960.0" fill="none" stroke="#247C62" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="970.0,952.0 970.0,950.0" fill="none" stroke="#247C62" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="976.2110672073454,959.0786917640064 970,950 963.7889327926546,959.0786917640064" fill="none" stroke="#247C62" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1005" y="1360" dominant-baseline="text-before-edge" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" font-weight="700" fill="#247C62">Invoca a mesma camada de regras</text>
+<rect x="1063" y="1415" width="865" height="175" rx="12" fill="#E7EDF2" stroke="none" stroke-width="1"/>
+<rect x="1060" y="1410" width="865" height="175" rx="12" fill="#F2F7FC" stroke="#2677DE" stroke-width="1"/>
+<rect x="1060" y="1422" width="5" height="151" rx="0" fill="#2677DE" stroke="none" stroke-width="1"/>
+<text x="1080" y="1430" dominant-baseline="text-before-edge" text-anchor="start" font-family="Arial,sans-serif" font-size="25" font-weight="700" fill="#2677DE">Repositório privado e ambiente local</text>
+<text x="1080" y="1464" dominant-baseline="text-before-edge" text-anchor="start" font-family="Arial,sans-serif" font-size="17" font-weight="400" fill="#486078">GitHub · revisão antes da implementação</text>
+<polyline points="1080,1489 1905,1489" fill="none" stroke="#D7E1E9" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1080" y="1498" dominant-baseline="text-before-edge" text-anchor="start" font-family="Arial,sans-serif" font-size="21" font-weight="400" fill="#18334D">Branch → PR → revisão e merge de Pedro. Sem pipeline ou deploy ativo.</text>
+<text x="1080" y="1538" dominant-baseline="text-before-edge" text-anchor="start" font-family="Arial,sans-serif" font-size="21" font-weight="400" fill="#18334D">Movimentações reais exigem suporte oficial e autorização específica.</text>
+<polyline points="55,1620 1925,1620" fill="none" stroke="#CFDBE3" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="55" y="1640" dominant-baseline="text-before-edge" text-anchor="start" font-family="Arial,sans-serif" font-size="20" font-weight="400" fill="#18334D">Verde: serviço proposto · Azul: cliente/desenvolvimento · Roxo: estado/segredos · Laranja: sistema externo</text>
+<text x="55" y="1677" dominant-baseline="text-before-edge" text-anchor="start" font-family="Arial,sans-serif" font-size="19" font-weight="400" fill="#486078">* Tracejado: integração/gatilho condicionado. Bradesco sem conexão ao backend. Todos os nós de execução são propostos.</text>
+</svg>
