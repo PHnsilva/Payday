@@ -1,166 +1,128 @@
-# Casos de uso e histórias de usuário
+# Casos de uso e regras de negócio
 
-**Fluxo Financeiro · escopo proposto para revisão de Pedro · 01/12/2026.** Documento de requisitos, sem execução de operações. Planejamento no [Projects privado](https://github.com/users/PHnsilva/projects/16).
+**Objetivo único:** manter a Carteira PicPay zerada após os processamentos, concentrar o dinheiro no Cofrinho Turbinado de 121% do CDI até seu teto e pagar integralmente a fatura do PicPay Card Platinum no próprio dia 10.
 
-## Objetivo, atores e fronteiras
+Esta versão substitui as regras anteriores de resgate no dia 9, alvo pelo limite do cartão e aporte no dia 11. É documentação para validação; nada foi automatizado.
 
-Pedro quer acompanhar seu dinheiro próprio no cofrinho vinculado ao PicPay Card, planejar um resgate no dia 9 e devolver o restante no dia 11 depois da liquidação da fatura do dia 10. O limite máximo do cartão define o **alvo do resgate**; não define quanto o PicPay efetivamente libera.
+## Atores e fronteiras
 
-| Ator | Responsabilidade |
-|---|---|
-| Pedro | Confirmar as regras, acessar o painel privado, verificar pendências e autorizar ações quando cabíveis. |
-| PicPay | Fonte oficial de saldos, cofrinhos, limite, disponibilidade de resgate e situação da fatura; executor das operações suportadas. |
-| Agendador do projeto, futuro | Avaliar a data local e atualizar o estado do ciclo; não concede autorização para transacionar. |
-| Bradesco, externo | Banco em que Pedro configura o pagamento/Pix. O projeto não agenda, paga ou transfere pelo banco. |
+- **Pedro:** dono da conta, dos cofrinhos e do PicPay Card Platinum; valida escopo/tecnologias e autoriza integrações.
+- **PicPay:** fonte e executor oficial dos saldos, capacidade de aporte, disponibilidade de resgate e pagamento.
+- **Sistema:** detecta créditos, planeja e executa somente operações oficialmente suportadas, concilia e verifica a carteira zerada.
+- **Bradesco:** externo. Pedro agenda o Pix recorrente do salário fixo para o PicPay. O projeto não consulta nem opera o banco.
 
-O produto é pessoal, de um usuário. Ficam fora: conta corporativa, dados da VDL, gestão de múltiplos clientes, contratação de crédito, gestão de investimentos ampla, cache de aplicação e automação de tela do app bancário.
+“Conta zerada” significa o saldo disponível da **carteira**, não o patrimônio total em cofrinhos. Valores bloqueados/em processamento são informados separadamente e não são tratados como livres.
 
-## Vocabulário e regras
+## Regras obrigatórias
 
 | ID | Regra |
 |---|---|
-| RN01 | No dia 9, o alvo **A** é o valor do campo de limite máximo do cartão confirmado por Pedro. Não derivar A do saldo total do cofrinho **C**, do valor da fatura ou do máximo resgatável **R**. |
-| RN02 | A definição do campo de limite está pendente: total aprovado/configurado ou disponível para compras. Registrar nome, origem e instante da consulta. A regra anterior de excluir Limite Extra/Aprovado do alvo não está confirmada após a correção de Pedro. Nenhuma dessas parcelas vira dinheiro resgatável por cálculo próprio. |
-| RN03 | Só o PicPay informa R. Não calcular R subtraindo compras do limite ou do cofrinho. Compras abertas/parceladas podem comprometer a garantia; a informação oficial prevalece. |
-| RN04 | Se A e R forem conhecidos e R ≥ A, a proposta é resgatar exatamente A. Se R < A, exibir insuficiência e a diferença A − R, aguardando decisão. Não trocar silenciosamente o alvo por R nem iniciar resgate parcial. Ausência de A/R não equivale a zero. |
-| RN05 | Para o Cofrinho do Cartão, a janela pública de resgate é 7h–23h. Validar produto e fuso aplicáveis; usar America/Sao_Paulo como referência do planejamento. O horário específico ainda será escolhido com Pedro. Não ativar cron nesta entrega. |
-| RN06 | O dia 10 é a referência de vencimento informada. Agendamento, débito ou chegada do dia 11 não comprovam a liquidação da fatura no PicPay. Identificar a fatura do ciclo para não confirmar outra por engano. |
-| RN07 | No dia 11, propor aporte ao mesmo cofrinho apenas após confirmação da liquidação. O valor é o saldo próprio disponível que sobrou na Carteira PicPay, após conciliação do ciclo; não o valor original resgatado, o limite ou crédito novo. Não somar valores do Bradesco nem presumir transferência. |
-| RN08 | Enquanto a liquidação estiver pendente, desconhecida ou desatualizada, mostrar “Aguardando liquidação” e não aportar. Confirmada após o dia 11, sinalizar nova avaliação; não executar aporte atrasado automaticamente sem regra aprovada. |
-| RN09 | Pix recorrente e pagamento no Bradesco são independentes. Qualquer integração/transferência entre bancos exigirá origem, destino, valor e escopo explícitos. |
-| RN10 | Um ciclo é identificado por mês/ano, cofrinho e operação. Agendamentos repetidos, cliques e retomadas não podem gerar duplicidade. Uma resposta incerta de operação futura exige conciliação oficial antes de nova tentativa. |
-| RN11 | Acesso a leitura não concede escrita. Toda movimentação exige canal oficial que a suporte, autorização específica e confirmação do resultado. Fluxo manual assistido permanece alternativa quando a integração não estiver disponível. |
-| RN12 | Consultas exibem origem, instante e validade. Erros, bloqueios, cota e sessão expirada geram pendência visível; não comprovam sucesso ou saldo zero. Dados financeiros não são cacheados. |
+| RN01 | **Carteira zerada é regra de negócio.** Cada processamento concluído deve terminar com saldo disponível R$ 0. Não existe reserva permanente ou noturna na carteira. |
+| RN02 | Saldo transitório de Pix/créditos recebidos é aceitável apenas durante detecção e aplicação. Identificar entradas e aplicar o quanto antes; manter visível qualquer saldo remanescente, atraso ou falha. Não prometer zero em todos os instantes entre o crédito e a confirmação do banco. |
+| RN03 | Aplicar todo o saldo disponível primeiro no Cofrinho Turbinado de **121% do CDI** já existente. Quando sua capacidade de novos aportes acabar, enviar o excedente ao Cofrinho do Cartão. Nunca inverter a ordem silenciosamente. |
+| RN04 | A capacidade de aporte deve vir da modalidade/oferta vigente do PicPay. Teto de aporte, saldo total, rendimentos e meta pessoal não são a mesma coisa. Se a capacidade estiver desconhecida, não presumir zero nem “cofrinho cheio”; marcar pendência. |
+| RN05 | **Dinheiro só sai dos cofrinhos para pagar a fatura no próprio dia 10**, no fuso America/Sao_Paulo. Não resgatar no dia 9, antecipar pagamento ou movimentar por causa do limite máximo de compras. |
+| RN06 | Quitar a fatura integral correta do PicPay Card Platinum. O alvo é o saldo devedor oficial da fatura, e não o limite do cartão, pagamento mínimo ou saldo total dos cofrinhos. Não financiar, parcelar ou usar cheque especial/crédito para completar falta de recursos. |
+| RN07 | Preferir pagamento direto do cofrinho quando oficialmente suportado. Se exigir passagem pela carteira, tratar resgate → pagamento → confirmação → aplicação de eventual sobra como uma sequência coordenada, sem varrer para o cofrinho o dinheiro que está pagando a fatura. Não deixar saldo aguardando cobrança futura. |
+| RN08 | Proposta de escolha da fonte: usar primeiro o Cofrinho do Cartão na quantia oficialmente apta a pagar a fatura, preservando o Turbinado; usar o Turbinado para o complemento quando necessário. Resgate livre e pagamento direto com garantia têm regras distintas; não inferir um do outro. Confirmar essa preferência com Pedro na validação. |
+| RN09 | Saldo que entra no dia 10 enquanto o pagamento está em andamento é conciliado com a obrigação antes de aplicar a sobra. Toda sobra livre deve voltar aos destinos na ordem RN03 assim que a operação permitir, sem esperar o dia 11. |
+| RN10 | Falta de saldo, garantia bloqueada, cofrinho indisponível ou ausência de canal autorizado tornam o objetivo pendente/não atendido. Não contratar produto, trocar destino ou usar crédito por conta própria. Pagamento parcial do banco não conta como quitação. |
+| RN11 | Confirmar resultado pela fonte oficial. Solicitação enviada, fatura fechada, agendamento ou data de vencimento não comprovam pagamento. Resposta incerta exige conciliação antes de repetir; não reaplicar dinheiro cujo pagamento esteja em processamento. |
+| RN12 | Serializar processamento por conta: varredura e pagamento não podem disputar o mesmo dinheiro. Usar chave por operação/ciclo, confirmação de origem e idempotência do provedor quando disponível. Lock local sozinho não garante execução única no banco. |
+| RN13 | Se apenas um destino confirmar o aporte, contabilizar só essa parte e retomar apenas o restante. Não resgatar novamente o valor já confirmado nem repetir pagamento de resultado desconhecido. |
+| RN14 | Não transferir dinheiro entre os dois cofrinhos por rebalanceamento automático nesta versão. Novos saldos da carteira seguem RN03; qualquer mudança futura dessa regra precisa ser validada. A única saída autorizável de cofrinhos neste escopo é o pagamento do dia 10. |
+| RN15 | O sistema só opera dentro do canal oficial, escopos concedidos e custo zero. Não coletar senha/PIN/token por chat ou GitHub, não automatizar a tela do banco e não deduzir APIs privadas. |
 
-## Histórias e casos de uso
+## Política objetiva de aplicação
 
-### UC01 / HU01 — Consultar a situação do ciclo
+Com dados atuais e uma conta sem pagamento em andamento:
 
-**História:** como Pedro, quero ver o cofrinho selecionado, o limite usado como alvo, o saldo da carteira, o valor disponível para resgate e a situação da fatura, para decidir com informação atual.
+- **S:** saldo disponível da carteira, já descontados os bloqueios pelo PicPay.
+- **C:** capacidade oficial de novos aportes no Turbinado.
+- **Aporte Turbinado:** menor valor entre S e C.
+- **Aporte Cartão:** restante de S, sujeito à aceitação oficial do destino.
+- **Estado de sucesso:** dois aportes conciliados e nova consulta da carteira com saldo disponível R$ 0.
 
-**Ator principal:** Pedro. **Apoio:** PicPay. **Pré-condições:** sessão privada; canal oficial autorizado apenas para os dados disponíveis; cofrinho corretamente identificado. **Gatilho:** abrir o painel ou solicitar atualização.
+Exemplo fictício: S = R$ 2.000 e C = R$ 500 → R$ 500 no Turbinado e R$ 1.500 no Cofrinho do Cartão. Se só os R$ 500 confirmarem, o ciclo continua pendente pelos R$ 1.500. Não declarar “conta zerada” com saldo positivo.
 
-**Fluxo principal:**
+A proposta de detecção é evento oficial quando suportado; na ausência dele, consulta a cada **1 minuto**, a validar com limites e latência. Isso é parâmetro de projeto, não cron já criado ou garantia de tempo real. A latência entre crédito, detecção, envio e confirmação deve ser medida.
 
-1. Pedro acessa a sessão privada e escolhe o ciclo.
-2. O sistema consulta somente os dados autorizados e identifica a fonte/instante.
-3. Exibe A, C, R e saldo disponível da carteira como grandezas distintas, junto da fatura do ciclo.
-4. Exibe a próxima etapa, pendências e último resultado confirmado.
+## UC01 / HU01 — Aplicar automaticamente cada crédito
 
-**Alternativas:** campo sem suporte oficial aparece como “Não disponível por integração”; sessão expirada exige reconexão oficial. Dado informado por Pedro é identificado como manual e não libera transação automática. A ausência de um identificador inequívoco do cofrinho impede operação nele.
+**História:** como Pedro, quero que cada Pix ou crédito recebido no PicPay vá automaticamente para os cofrinhos na ordem definida, para não deixar dinheiro parado na carteira.
 
-**Pós-condição:** situação consultada sem movimentação. **Regras:** RN01–RN03, RN11–RN12. **Aceite CT01:** com dados fictícios completos, faltantes e erro de acesso, o painel distingue os valores e a origem, preserva as lacunas e não expõe dados a outro usuário.
+**Gatilho:** crédito confirmado ou consulta que detecte saldo positivo. **Pré-condições:** integração transacional oficial; sessão/consentimento válidos; destinos e capacidade conhecidos.
 
-### UC02 / HU02 — Preparar o resgate do dia 9 pelo limite máximo
+1. O sistema detecta a entrada e verifica se existe pagamento em andamento.
+2. Obtém saldo atual e capacidade de aporte; calcula a divisão.
+3. Executa os aportes pelos canais autorizados, registrando identificadores.
+4. Concilia cada resultado e consulta novamente a carteira.
+5. Só conclui quando o saldo disponível for R$ 0.
 
-**História:** como Pedro, quero usar meu limite máximo do cartão como alvo do resgate do dia 9, para levar à carteira essa quantia do meu dinheiro guardado.
+**Alternativas:** falha parcial, rejeição de capacidade ou dado antigo exigem reconsulta/retomada do restante. Durante pagamento, a entrada vai ao processamento coordenado UC02. Ambos os destinos indisponíveis geram falha visível, não sucesso.
 
-**Ator principal:** Pedro; agendador futuro pode iniciar a avaliação. **Pré-condições:** campo A confirmado; consulta atual de R; cofrinho e horário identificados. **Gatilho:** avaliação do dia 9.
+**Aceite CT01:** crédito fictício com Turbinado vazio, com capacidade parcial e cheio produz a ordem correta; bloqueios não são aplicados; falha parcial não duplica aporte. **Regras:** RN01–RN04, RN09–RN15.
 
-**Fluxo principal:**
+## UC02 / HU02 — Quitar a fatura no dia 10
 
-1. O sistema verifica dia/hora local, ciclo e ausência de resgate confirmado ou em conciliação.
-2. Atualiza A e R pela fonte autorizada e mantém C separado.
-3. Quando R ≥ A e A > 0, apresenta proposta de resgate de A para a Carteira PicPay.
-4. No primeiro incremento, orienta Pedro a concluir no app oficial; registra confirmação manual como tal, sem fingir confirmação bancária.
-5. Em evolução futura autorizada e suportada, executa apenas a operação oficial aprovada, concilia a resposta e atualiza o histórico.
+**História:** como Pedro, quero que o sistema pague integralmente minha fatura Platinum no dia 10, tirando dinheiro dos cofrinhos apenas nesse dia, para quitar a obrigação sem manter saldo ocioso na carteira.
 
-**Alternativas:** R < A gera pendência sem resgate parcial; dado ausente/antigo, fora da janela ou operação sem suporte impede execução. A = 0 informado oficialmente resulta em “Sem valor-alvo”; erro não vira zero. Retorno incerto exige conciliação antes de repetição.
+**Gatilho:** horário de pagamento aprovado para o dia 10. **Pré-condições:** fatura correta identificada, canal de pagamento suportado, saldo apto suficiente e ausência de outro pagamento ativo.
 
-**Pós-condição:** proposta ou pendência registrada; sucesso somente com confirmação identificada. **Regras:** RN01–RN05, RN10–RN12.
+1. Valida data local e estado da fatura; não executa antes do dia 10.
+2. Obtém o valor devido atual e a disponibilidade real para o método de pagamento.
+3. Coordena um único fluxo com a varredura. Prefere pagamento direto do cofrinho.
+4. Se o método exigir carteira, resgata apenas o necessário e inicia o pagamento em sequência, sem aguardar agendamento de outro dia.
+5. Confirma liquidação e aplica eventual sobra livre segundo RN03.
+6. Verifica fatura quitada e carteira com R$ 0.
 
-**Aceite CT02 — exemplos fictícios, não valores de Pedro:**
+**Alternativas:** fatura já paga não gera novo débito. Falta de dinheiro gera alerta crítico antes do prazo, sem mínimo/parcelamento. Timeout mantém conciliação; não repetir nem varrer a quantia em trânsito. Se o PicPay não permitir cumprir a data/janela, registrar inviabilidade daquele método. Garantias comprometidas não viram saldo livre por cálculo próprio.
 
-| A: alvo pelo limite | C: saldo do cofrinho | R: liberado pelo PicPay | Resultado esperado |
-|---:|---:|---:|---|
-| R$ 2.000 | R$ 5.000 | R$ 3.000 | Propor R$ 2.000; não R$ 3.000 ou R$ 5.000. |
-| R$ 2.000 | R$ 5.000 | R$ 1.200 | Sinalizar diferença de R$ 800 e aguardar decisão. |
-| Desconhecido | R$ 5.000 | R$ 3.000 | Aguardar definição/consulta do limite; não inferir o alvo. |
-| R$ 2.000 | R$ 5.000 | Desconhecido | Informar disponibilidade não comprovada; não executar. |
+**Aceite CT02:** fatura fictícia de R$ 1.200 usa exatamente o devido, opera somente no dia 10, não repete em nova chamada e termina com pagamento confirmado e carteira zerada. Dias 9 e 11 nunca causam resgate automático. **Regras:** RN05–RN15.
 
-### UC03 / HU03 — Confirmar a liquidação da fatura
+## UC03 / HU03 — Verificar resultado e tratar exceção
 
-**História:** como Pedro, quero distinguir pagamento agendado de fatura liquidada, para não devolver dinheiro ao cofrinho antes da confirmação.
+**História:** como Pedro, quero ver somente se minha carteira está zerada, meus aportes estão corretos e minha fatura está paga, para agir quando uma exceção impedir a automação.
 
-**Ator principal:** Pedro. **Apoio:** PicPay; Bradesco externo. **Pré-condições:** fatura do ciclo identificada e evidência cuja fonte seja conhecida. **Gatilho:** vencimento, consulta ou avaliação do dia 11.
+**Gatilho:** consulta de Pedro ou falha. **Pré-condições:** acesso privado autorizado.
 
-**Fluxo principal:**
+1. Mostra saldo atual da carteira, capacidade/situação dos dois destinos e estado da fatura.
+2. Mostra origem/horário da consulta, operação em andamento e motivo da falha.
+3. Reavalia pelo resultado oficial antes de permitir retomada.
+4. Mantém trilha mínima de confirmação, sem extrato amplo ou relatório de finanças pessoais.
 
-1. O sistema identifica a fatura e consulta a situação pelo canal oficial disponível.
-2. Confronta a confirmação com a fatura correta e registra o instante e a origem.
-3. Só uma situação oficial de liquidação comprovada libera a etapa seguinte para futura execução automática.
+**Aceite CT03:** dado ausente não vira zero; erro/atraso não vira sucesso; confirmação incerta não permite pagamento duplicado. Operação manual de emergência é identificada e conciliada, sem anunciar que o objetivo automático foi entregue. **Regras:** RN01–RN02, RN10–RN13, RN15.
 
-**Alternativas:** se a API expuser apenas OPEN/CLOSED/FUTURE ou não documentar liquidação, não mapear “fechada” para “paga”. Confirmação de Pedro pode sustentar um fluxo assistido, identificada como manual. Pagamento agendado no Bradesco ou recibo de agendamento não basta. Fatura pendente mantém o ciclo aguardando.
+## Requisitos e verificação
 
-**Pós-condição:** liquidação confirmada com fonte explícita, ou pendência. **Regras:** RN06, RN08–RN09, RN11–RN12. **Aceite CT03:** uma fatura fechada, uma apenas agendada e uma diferente do ciclo não liberam aporte; uma confirmação válida da fatura correta muda o estado, preservando a origem.
-
-### UC04 / HU04 — Preparar a devolução do restante no dia 11
-
-**História:** como Pedro, quero devolver ao mesmo cofrinho somente o dinheiro que restou depois da fatura liquidada, para recompor minha reserva sem comprometer valores pendentes.
-
-**Ator principal:** Pedro; agendador futuro pode iniciar a avaliação. **Pré-condições:** UC03 concluído; saldo disponível atualizado; mesmo cofrinho identificado. **Gatilho:** avaliação do dia 11 após liquidação.
-
-**Fluxo principal:**
-
-1. O sistema verifica a liquidação da fatura correta e a ausência de aporte duplicado/incerto.
-2. Atualiza o saldo próprio disponível na Carteira PicPay e a conciliação do ciclo.
-3. Apresenta o restante como proposta de aporte ao mesmo cofrinho.
-4. Pedro realiza no app no fluxo assistido; uma evolução oficial autorizada só registra sucesso após confirmação da operação.
-
-**Alternativas:** fatura pendente/desconhecida mantém “Aguardando liquidação”; saldo zero gera “Sem saldo para aportar”; novo crédito ou entrada não conciliada exige conferência; cofrinho indisponível gera pendência. Se a confirmação chegar depois do dia 11, pedir avaliação para retomada, sem executar silenciosamente fora da data.
-
-**Pós-condição:** proposta, pendência ou resultado confirmado registrado. **Regras:** RN07–RN12. **Aceite CT04:** com liquidação válida e restante fictício de R$ 600, propor R$ 600 no mesmo cofrinho; sem liquidação não propor execução, mesmo havendo saldo. Repetição do gatilho não duplica aporte.
-
-### UC05 / HU05 — Acompanhar pendências e retomadas
-
-**História:** como Pedro, quero saber o que faltou e o que foi efetivamente confirmado, para retomar o ciclo com segurança.
-
-**Ator principal:** Pedro. **Pré-condições:** sessão privada e ciclo identificado. **Gatilho:** falha, bloqueio, retorno incerto ou consulta ao histórico.
-
-**Fluxo principal:**
-
-1. O sistema mostra motivo da pendência, origem, horário e operação afetada.
-2. Pedro atualiza a consulta ou fornece a confirmação admitida para o fluxo assistido.
-3. O sistema reavalia as condições; resultado incerto permanece em conciliação até verificação.
-4. Registra apenas os dados necessários à continuidade e prevenção de duplicidade.
-
-**Alternativas:** falta de acesso/cota mantém a pendência; não repetir movimentação de resultado desconhecido. Alterar um registro manual preserva sua origem e revisão.
-
-**Pós-condição:** continuidade rastreável sem presumir sucesso. **Regras:** RN08, RN10–RN12. **Aceite CT05:** timeout, repetição, dado antigo e falha de armazenamento não produzem sucesso falso, nova movimentação ou exposição de segredos.
-
-## Requisitos derivados e verificação
-
-| ID | Requisito | Origem | Verificação |
+| ID | Requisito | Origem | Critério |
 |---|---|---|---|
-| RF01 | Pedro deve poder consultar a situação do ciclo com valores separados, fonte e instante. | HU01 / UC01 | CT01 |
-| RF02 | Pedro deve poder preparar um resgate cujo alvo seja o limite máximo confirmado do cartão. | HU02 / UC02 | CT02 |
-| RF03 | Pedro deve poder ver insuficiência e dados ausentes sem substituição automática do alvo. | HU02 / UC02 | CT02 |
-| RF04 | Pedro deve poder identificar a confirmação de liquidação da fatura correta. | HU03 / UC03 | CT03 |
-| RF05 | Pedro deve poder preparar a devolução do restante ao mesmo cofrinho após liquidação. | HU04 / UC04 | CT04 |
-| RF06 | Pedro deve poder consultar pendências, origem das confirmações e histórico do ciclo. | HU05 / UC05 | CT05 |
-| RF07 | Pedro deve poder distinguir operação manual, consulta e movimentação oficialmente confirmada. | HU01–HU05 | CT01–CT05 |
-| RNF01 | Pedro deve poder acessar seus dados apenas em sessão privada, com autorização conferida no serviço. | HU01 / UC01 | CT06: acesso direto sem sessão ou de outro usuário é negado. |
-| RNF02 | Pedro deve poder acompanhar erros e retomar sem duplicidade, inclusive após reinício. | HU05 / UC05 | CT07: repetir gatilho/requisição e reiniciar preserva o estado; retorno incerto exige conciliação. |
-| RNF03 | Pedro deve poder usar o painel em português por teclado e celular, com datas/valores legíveis. | HU01–HU05 | CT08: foco visível, campos rotulados, zoom 200% e tela estreita sem perda de ação. |
-| RNF04 | Pedro deve poder utilizar a solução sem custo incremental e sem depender de cache financeiro. | Restrição do projeto | CT09: comprovar plano/cotas e medir CPU; excedente falha de forma visível sem contratação automática. |
+| RF01 | Pedro deve poder manter a carteira zerada por aplicação automática dos créditos disponíveis. | HU01 / UC01 | CT01 |
+| RF02 | Pedro deve poder priorizar o Turbinado 121% e direcionar somente o excedente ao Cofrinho do Cartão. | HU01 / UC01 | CT01 |
+| RF03 | Pedro deve poder quitar a fatura integral Platinum no dia 10, sem resgate em outros dias. | HU02 / UC02 | CT02 |
+| RF04 | Pedro deve poder verificar estado e falhas das duas funções, com confirmação oficial. | HU03 / UC03 | CT03 |
+| RNF01 | Somente Pedro pode acessar e operar; API verifica sua identidade, não só a página. | UC01–UC03 | CT04: acesso direto sem sessão ou com outro usuário negado. |
+| RNF02 | Uma falha/reinício/repetição não pode duplicar aporte ou pagamento nem disputar o mesmo saldo. | UC01–UC03 | CT05: concorrência, timeout, falha parcial e recuperação conciliados. |
+| RNF03 | Detectar créditos o quanto antes, medindo latência; consulta proposta a cada 1 minuto quando não houver evento oficial. | UC01 | CT06: medir detecção e conclusão; atraso aparece como pendência. |
+| RNF04 | Operar sem custo incremental, cache financeiro, segredos no cliente ou API privada não autorizada. | Restrição do projeto | CT07: verificar plano, cotas, escopos, CPU e armazenamento mínimo. |
+| RNF05 | Tela mínima em português, celular/teclado e valores/datas legíveis. | UC03 | CT08: foco, rótulos, zoom e tela estreita verificados. |
 
-CT01–CT09 são critérios para o trabalho futuro, não testes já executados de uma aplicação inexistente. Nesta entrega, a validação é documental e visual.
+CT01–CT08 são critérios futuros; não são testes já executados de uma aplicação inexistente.
 
-## Decisões pendentes antes da implementação
+## Condições de aceite e decisões para Pedro
 
-| ID | Decisão/evidência necessária | Efeito |
-|---|---|---|
-| D01 | Nome exato do campo de “limite máximo” e se inclui parcelas de Limite Extra/Aprovado. | Define A. A correção de Pedro tem precedência sobre a interpretação anterior. |
-| D02 | Identificador e modalidade do cofrinho; horário local desejado para avaliação. | Define a origem/destino, a janela válida e a unicidade do ciclo. |
-| D03 | Significado de “saldo que sobrou”: confirmar saldo próprio disponível conciliado na carteira e eventuais reservas que Pedro queira preservar. | Evita aportar entrada não relacionada ou quantia ainda comprometida. |
-| D04 | Canal oficial, autorização do cliente, escopos e campos para limite, R e liquidação; fonte de confirmação manual caso indisponíveis. | Define a cobertura possível sem inventar operações ou dados. |
-| D05 | Política para insuficiência, resgate parcial e retomada após as datas. | Até confirmação, sinalizar e aguardar. |
-| D06 | Se haverá transferência separada entre bancos, e em qual direção. | Fora do produto atual; não é pré-condição presumida do resgate. |
+1. **Resultado mínimo:** aportes automáticos e pagamento automático de fato. Um painel de consulta ou lembrete não atende sozinho.
+2. **Integração decisiva:** comprovar operações oficiais, consentimento, disponibilidade de eventos/consulta, capacidade do Turbinado, métodos de pagamento e conciliação. A lista pública do MCP só comprova consultas documentadas.
+3. **Teto:** confirmar a capacidade da oferta existente. A documentação pública consultada do Turbinado PicPay Mais cita até R$ 10 mil; não contratar assinatura ou aplicar esse teto automaticamente à conta sem verificar.
+4. **Janela do dia 10:** definir hora local e prazo oficial de processamento para concluir até o vencimento, inclusive fins de semana/feriados. Não resolver o risco retirando no dia 9, contrariando RN05.
+5. **Fonte da fatura:** validar a proposta de usar o Cofrinho do Cartão apto primeiro e Turbinado para complemento. Nunca inferir acesso ao saldo comprometido com garantia.
+6. **Falha:** estabelecer canal mínimo de aviso crítico. O sistema precisa indicar incumprimento da regra; não pode garantir banco disponível, dinheiro suficiente ou escrita oficial inexistente.
+7. **Fora do escopo:** orçamento, categorias, relatórios, IA, gestão de outros bancos e movimentações não ligadas a estas duas automações.
 
-## Base oficial e limites da evidência
+## Fontes oficiais
 
-- [PicPay — resgate do Cofrinho do Cartão](https://meajuda.picpay.com/hc/pt-br/articles/31896417668243-Posso-resgatar-o-dinheiro-do-Cofrinho-do-Cart%C3%A3o-do-meu-PicPay-Card): janela e valores livres de garantia; não promete o resgate do alvo integral.
-- [PicPay — resgate de Cofrinhos](https://meajuda.picpay.com/hc/pt-br/articles/11994249627027-Como-resgatar-o-dinheiro-de-um-Cofrinho-PicPay): destino na carteira e regras distintas quando há vínculo com limite.
-- [PicPay — referência pública de tools](https://houston-campaign-cdn.picpay.com/campaigns_repository/com.picpay/houston/content_hub/docs-59f87146.html): balance_account_get, piggy_list e consultas de fatura são capacidades documentadas; a lista não comprova cliente próprio autorizado, resgate/aporte ou campos específicos do limite e da disponibilidade resgatável. OPEN/CLOSED/FUTURE não é prova de liquidação.
-
-Fontes públicas consultadas na elaboração. Não foram acessados saldos, limites, faturas ou contas financeiras reais. Os cenários monetários deste documento são fictícios.
+- [PicPay — Cofrinho Turbinado](https://meajuda.picpay.com/hc/pt-br/articles/41947184869779-Como-funciona-o-Cofrinho-Turbinado-com-o-PicPay-Mais): referência pública de 121% e teto para a modalidade consultada; oferta da conta ainda a verificar.
+- [PicPay — pagamento com Limite Extra/Aprovado](https://meajuda.picpay.com/hc/pt-br/articles/50495848033171-Como-fica-o-pagamento-da-fatura-do-PicPay-Card-quando-ganho-Limite-Extra-ou-Limite-Aprovado): diferencia carteira e Cofrinho do Cartão; função do app não prova API transacional.
+- [PicPay — débito automático](https://meajuda.picpay.com/hc/pt-br/articles/31857287503507-Como-funciona-o-d%C3%A9bito-autom%C3%A1tico-do-PicPay-Card): exige saldo na conta; não presumir compatibilidade com conta zerada ou horário exato.
+- [PicPay — tools públicas](https://houston-campaign-cdn.picpay.com/campaigns_repository/com.picpay/houston/content_hub/docs-59f87146.html): consulta de saldo, cofrinhos e faturas; não documenta aporte/resgate/pagamento.
+- [PicPay — programação de aportes](https://meajuda.picpay.com/hc/pt-br/articles/21447548686227): valor/frequência pelo app não comprovam varredura contínua com prioridade entre dois destinos.
