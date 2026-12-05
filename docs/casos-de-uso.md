@@ -80,18 +80,20 @@ A proposta de detecção é evento oficial quando suportado; na ausência dele, 
 
 **Aceite CT02:** fatura fictícia de R$ 1.200 usa exatamente o devido, opera somente no dia 10, não repete em nova chamada e termina com pagamento confirmado e carteira zerada. Dias 9 e 11 nunca causam resgate automático. **Regras:** RN05–RN15.
 
-## UC03 / HU03 — Verificar resultado e tratar exceção
+## UC03 / HU03 — Registrar resultado e recuperar falhas, sem interface
 
-**História:** como Pedro, quero ver somente se minha carteira está zerada, meus aportes estão corretos e minha fatura está paga, para agir quando uma exceção impedir a automação.
+**História:** como Pedro, quero que a automação registre conclusão e falhas e retome com segurança, para funcionar sem uma tela aberta e sem duplicar movimentações.
 
-**Gatilho:** consulta de Pedro ou falha. **Pré-condições:** acesso privado autorizado.
+**Gatilho:** conclusão, falha, reinício ou conciliação pendente. **Pré-condições:** manutenção restrita à conta autorizada do provedor; acesso oficial financeiro separado.
 
-1. Mostra saldo atual da carteira, capacidade/situação dos dois destinos e estado da fatura.
-2. Mostra origem/horário da consulta, operação em andamento e motivo da falha.
-3. Reavalia pelo resultado oficial antes de permitir retomada.
-4. Mantém trilha mínima de confirmação, sem extrato amplo ou relatório de finanças pessoais.
+1. Persiste fase, identificador da operação e confirmações mínimas no D1.
+2. Concilia resultados antes de repetir ou mudar o destino de dinheiro.
+3. Registra falha e atraso no canal operacional privado do provedor, sem extrato ou payload bancário completo em logs.
+4. Dispara aviso crítico somente pelo canal gratuito definido/autorizado; nenhum envio externo é configurado nesta entrega.
 
-**Aceite CT03:** dado ausente não vira zero; erro/atraso não vira sucesso; confirmação incerta não permite pagamento duplicado. Operação manual de emergência é identificada e conciliada, sem anunciar que o objetivo automático foi entregue. **Regras:** RN01–RN02, RN10–RN13, RN15.
+**Aceite CT03:** dado ausente não vira zero; erro não vira sucesso; retorno incerto não permite pagamento duplicado. Uma intervenção manual de emergência é conciliada, mas não comprova entrega da automação. **Regras:** RN01–RN02, RN10–RN13, RN15.
+
+Não haverá página, login próprio ou API pública de operação financeira na entrega inicial. Interface de acompanhamento foi deslocada para Sprint S3+ futura/opcional no Projects.
 
 ## Requisitos e verificação
 
@@ -100,29 +102,29 @@ A proposta de detecção é evento oficial quando suportado; na ausência dele, 
 | RF01 | Pedro deve poder manter a carteira zerada por aplicação automática dos créditos disponíveis. | HU01 / UC01 | CT01 |
 | RF02 | Pedro deve poder priorizar o Turbinado 121% e direcionar somente o excedente ao Cofrinho do Cartão. | HU01 / UC01 | CT01 |
 | RF03 | Pedro deve poder quitar a fatura integral Platinum no dia 10, sem resgate em outros dias. | HU02 / UC02 | CT02 |
-| RF04 | Pedro deve poder verificar estado e falhas das duas funções, com confirmação oficial. | HU03 / UC03 | CT03 |
-| RNF01 | Somente Pedro pode acessar e operar; API verifica sua identidade, não só a página. | UC01–UC03 | CT04: acesso direto sem sessão ou com outro usuário negado. |
+| RF04 | A automação deve registrar estado e falhas das duas funções e recuperar com confirmação oficial. | HU03 / UC03 | CT03 |
+| RNF01 | A execução e a manutenção devem ser privadas, sem rotas HTTP públicas de operação financeira; credenciais ficam no backend. | UC01–UC03 | CT04: rotas financeiras ausentes/negadas, manutenção restrita e segredos protegidos. |
 | RNF02 | Uma falha/reinício/repetição não pode duplicar aporte ou pagamento nem disputar o mesmo saldo. | UC01–UC03 | CT05: concorrência, timeout, falha parcial e recuperação conciliados. |
 | RNF03 | Detectar créditos o quanto antes, medindo latência; consulta proposta a cada 1 minuto quando não houver evento oficial. | UC01 | CT06: medir detecção e conclusão; atraso aparece como pendência. |
 | RNF04 | Operar sem custo incremental, cache financeiro, segredos no cliente ou API privada não autorizada. | Restrição do projeto | CT07: verificar plano, cotas, escopos, CPU e armazenamento mínimo. |
-| RNF05 | Tela mínima em português, celular/teclado e valores/datas legíveis. | UC03 | CT08: foco, rótulos, zoom e tela estreita verificados. |
+| RNF05 — futuro | Tela opcional em português, celular/teclado e valores/datas legíveis, somente na Sprint S3+. | Interface futura | CT08 futuro: foco, rótulos, zoom, privacidade e tela estreita. |
 
-CT01–CT08 são critérios futuros; não são testes já executados de uma aplicação inexistente.
+CT01–CT07 são critérios da automação a implementar; CT08 pertence apenas à interface futura. Não são testes já executados de uma aplicação inexistente.
 
 ## Condições de aceite e decisões para Pedro
 
 1. **Resultado mínimo:** aportes automáticos e pagamento automático de fato. Um painel de consulta ou lembrete não atende sozinho.
-2. **Integração decisiva:** comprovar operações oficiais, consentimento, disponibilidade de eventos/consulta, capacidade do Turbinado, métodos de pagamento e conciliação. A lista pública do MCP só comprova consultas documentadas.
+2. **Integração decisiva:** catálogo público documenta consultas; metadados OAuth anunciam piggy_bank.write/pix.write, mas não comprovam os contratos de aporte/resgate/pagamento necessários. Validação documental e sondagem HTTP 401 realizadas; falta lista autenticada e prova de operações, consentimento, limites e preço. Ver matriz em docs/implantacao.md.
 3. **Teto:** confirmar a capacidade da oferta existente. A documentação pública consultada do Turbinado PicPay Mais cita até R$ 10 mil; não contratar assinatura ou aplicar esse teto automaticamente à conta sem verificar.
 4. **Janela do dia 10:** definir hora local e prazo oficial de processamento para concluir até o vencimento, inclusive fins de semana/feriados. Não resolver o risco retirando no dia 9, contrariando RN05.
 5. **Fonte da fatura:** validar a proposta de usar o Cofrinho do Cartão apto primeiro e Turbinado para complemento. Nunca inferir acesso ao saldo comprometido com garantia.
 6. **Falha:** estabelecer canal mínimo de aviso crítico. O sistema precisa indicar incumprimento da regra; não pode garantir banco disponível, dinheiro suficiente ou escrita oficial inexistente.
-7. **Fora do escopo:** orçamento, categorias, relatórios, IA, gestão de outros bancos e movimentações não ligadas a estas duas automações.
+7. **Fora do escopo inicial:** interface, login próprio, orçamento, categorias, relatórios, IA, gestão de outros bancos e movimentações não ligadas às duas automações. Interface está no Projects como Sprint S3+ futura/opcional, sem bloquear a automação.
 
 ## Fontes oficiais
 
 - [PicPay — Cofrinho Turbinado](https://meajuda.picpay.com/hc/pt-br/articles/41947184869779-Como-funciona-o-Cofrinho-Turbinado-com-o-PicPay-Mais): referência pública de 121% e teto para a modalidade consultada; oferta da conta ainda a verificar.
 - [PicPay — pagamento com Limite Extra/Aprovado](https://meajuda.picpay.com/hc/pt-br/articles/50495848033171-Como-fica-o-pagamento-da-fatura-do-PicPay-Card-quando-ganho-Limite-Extra-ou-Limite-Aprovado): diferencia carteira e Cofrinho do Cartão; função do app não prova API transacional.
 - [PicPay — débito automático](https://meajuda.picpay.com/hc/pt-br/articles/31857287503507-Como-funciona-o-d%C3%A9bito-autom%C3%A1tico-do-PicPay-Card): exige saldo na conta; não presumir compatibilidade com conta zerada ou horário exato.
-- [PicPay — tools públicas](https://houston-campaign-cdn.picpay.com/campaigns_repository/com.picpay/houston/content_hub/docs-59f87146.html): consulta de saldo, cofrinhos e faturas; não documenta aporte/resgate/pagamento.
+- [PicPay — tools públicas](https://houston-campaign-cdn.picpay.com/campaigns_repository/com.picpay/houston/content_hub/docs-59f87146.html): consulta de saldo, cofrinhos e faturas; não documenta aporte/resgate/pagamento no catálogo. Os metadados de autenticação anunciam escopos de escrita; contratos e ferramentas autenticadas ainda precisam de validação.
 - [PicPay — programação de aportes](https://meajuda.picpay.com/hc/pt-br/articles/21447548686227): valor/frequência pelo app não comprovam varredura contínua com prioridade entre dois destinos.

@@ -1,71 +1,82 @@
 # Fluxo Financeiro
 
-**Carteira PicPay zerada, dinheiro nos cofrinhos e fatura Platinum paga no dia 10.**
+**Automação pessoal sem interface:** carteira PicPay zerada após cada processamento, dinheiro primeiro no Turbinado de 121% do CDI, excedente no Cofrinho do Cartão e fatura Platinum quitada no dia 10.
 
-Escopo para validação de Pedro. Esta entrega contém documentação e diagrama; não há aplicação, recurso cloud, agendamento bancário ou movimentação financeira implementados.
+[Regras e casos de uso](docs/casos-de-uso.md) · [Validação da API, tecnologias e custos](docs/implantacao.md) · [PR #7](https://github.com/PHnsilva/fluxo-financeiro/pull/7) · [Projects](https://github.com/users/PHnsilva/projects/16)
 
-[Casos de uso e regras](docs/casos-de-uso.md) · [Tecnologias e implantação](docs/implantacao.md) · [PR de revisão](https://github.com/PHnsilva/fluxo-financeiro/pull/7) · [Projects privado](https://github.com/users/PHnsilva/projects/16)
+## Escopo inicial
 
-## As três funções do sistema
+1. Detectar Pix/créditos recebidos e aplicar todo o saldo disponível o quanto antes. Saldo transitório é aceitável durante processamento; sucesso exige carteira R$ 0.
+2. Aportar no **Cofrinho Turbinado 121%** até a capacidade oficial; só o excedente vai ao **Cofrinho do Cartão**.
+3. Retirar dinheiro dos cofrinhos **somente no dia 10**, para pagar integralmente a fatura do **PicPay Card Platinum**; conciliar e aplicar eventual sobra.
+4. Registrar resultado, falha e recuperação de forma privada, sem tela própria ou relatórios.
 
-| Função | Regra |
+Bradesco está fora: Pedro configura no próprio banco o Pix recorrente do salário para o PicPay. Não há resgate no dia 9, alvo pelo limite de compras ou reaplicação adiada ao dia 11.
+
+## Tecnologia e hospedagem selecionadas para aprovação
+
+| Componente | Escolha |
 |---|---|
-| **Zerar a carteira** | Detectar Pix e quaisquer créditos recebidos no PicPay e aplicar todo o saldo disponível o quanto antes. Saldo transitório durante o processamento é aceitável; saldo parado não é o estado normal. |
-| **Priorizar o rendimento escolhido** | Aportar primeiro no **Cofrinho Turbinado de 121% do CDI** já existente, até a capacidade permitida pelo PicPay. Mandar somente o excedente para o **Cofrinho do Cartão**. |
-| **Pagar a fatura** | Quitar integralmente a fatura do **PicPay Card Platinum**, que vence todo dia **10**. Dinheiro só pode sair dos cofrinhos para esse pagamento no próprio dia 10. Ao concluir, a carteira deve voltar a R$ 0. |
+| Linguagem | **TypeScript** |
+| Hospedagem e execução | **Cloudflare Workers Free** |
+| Agendamento | **Cron Triggers**, referência de 1 minuto, sujeita aos limites PicPay |
+| Estado e recuperação | **D1 Free**, sem cache financeiro |
+| Credenciais autorizadas | **Workers Secrets** |
+| Integração financeira | **MCP/API oficial PicPay**, com validação transacional ainda bloqueada por acesso/contratos |
+| Interface e login próprio | **Fora da entrega inicial; Sprint S3+ futura/opcional no Projects** |
 
-O Bradesco está **fora do sistema**: Pedro recebe o salário lá e configura, pelo banco, um Pix agendado recorrente de valor fixo para o PicPay. O sistema começa a atuar quando o dinheiro entra no PicPay. Não lê conta Bradesco, não programa Pix e não transfere entre bancos.
+![Implantação sem interface, com ícones das tecnologias](docs/diagramas/diagrama-implantacao.png)
 
-Esta versão substitui o planejamento anterior: **não há resgate no dia 9, valor-alvo pelo limite de compras ou reaplicação adiada para o dia 11**.
+[Abrir SVG](docs/diagramas/diagrama-implantacao.svg)
 
-## Implantação para validar
+Não criar Static Assets, OAuth GitHub, domínio ou API pública de negócios nesta fase. O consentimento oficial PicPay, se necessário à integração, é distinto de uma tela própria do sistema.
 
-![Diagrama de implantação proposto](docs/diagramas/diagrama-implantacao.png)
+## Resultado da validação da API — 04/12/2026
 
-[Abrir SVG vetorial](docs/diagramas/diagrama-implantacao.svg)
+**Ainda não é possível afirmar que o canal oficial fornece tudo para este sistema.** A validação pública foi realizada, e não apenas deixada como tarefa futura:
 
-| Tecnologia proposta | Por que usá-la |
-|---|---|
-| HTML/CSS + TypeScript | Uma tela pequena; sem framework grande ou funções fora do escopo. |
-| Cloudflare Worker Free + Static Assets | Interface e uma API leve no mesmo serviço, sem servidor ligado continuamente. |
-| Cron Triggers | Detectar saldo por consulta periódica se não existir evento oficial; proposta inicial de intervalo de 1 minuto, a medir. Execução financeira somente com suporte oficial. |
-| D1 Free | Configuração dos dois cofrinhos, fatura/ciclo e operações em andamento; proteção contra repetição. Não é cache financeiro. |
-| GitHub OAuth + sessão privada | Login de Pedro; autorização por ID no backend, sem acesso a repositórios ou permissões bancárias. |
-| Integração oficial PicPay | Consultar e, se o PicPay suportar e autorizar, aportar, resgatar e pagar. É a dependência decisiva. |
+- Catálogo MCP: consultas de carteira, cofrinhos e faturas documentadas; aporte, resgate, capacidade de novos aportes e quitação da própria fatura não têm contrato suficiente no catálogo consultado.
+- Metadados OAuth oficiais: anunciam `piggy_bank.write` e `pix.write`, além de leitura, refresh token, PKCE e registro de cliente. É um indício de escrita; não prova quais operações podem ser executadas na conta nem sua gratuidade.
+- Sondagem de inicialização sem credenciais: **HTTP 401**. Conta real e lista autenticada de ferramentas não foram acessadas; nenhum cliente foi registrado.
+- APIs Business/Checkout/One-Click são voltadas a lojas. O “Cofre” do Checkout é armazenamento de cartões de compradores, não os cofrinhos de investimento.
 
-Cloudflare é uma **recomendação sujeita à sua validação**, com alternativas e limites detalhados no [documento de implantação](docs/implantacao.md). Nenhum plano pago ou serviço foi ativado.
+A [matriz de evidências e fontes](docs/implantacao.md) explica cada requisito, a cobertura e os bloqueios. A etapa seguinte é obter acesso oficialmente autorizado e contratos/preço para as operações essenciais. Não solicitar senha/PIN/token por chat, usar API privada do app ou simular pagamento de loja como se quitasse a própria fatura.
 
-## Viabilidade: o que falta provar
+**Painel, lembrete ou execução manual não contam como entrega completa.** Sem suporte transacional suficiente, a implementação completa não deve começar.
 
-A [documentação pública do MCP PicPay](https://houston-campaign-cdn.picpay.com/campaigns_repository/com.picpay/houston/content_hub/docs-59f87146.html) lista consultas, mas não documenta aporte, resgate ou pagamento de fatura. Também não comprova autorização para um Worker próprio agir como cliente. Portanto, **a automação completa ainda não está comprovada**.
+## Custos
 
-Débito automático nativo que exige dinheiro parado na carteira antes da cobrança não atende à regra definida. Ele só será uma opção se for possível coordenar o pagamento no dia 10 e confirmar o resultado, sem manter reserva ociosa nem permitir pagamento duplicado. Preferir pagamento direto do cofrinho quando oficialmente disponível e compatível com a prioridade dos saldos.
+- **Infraestrutura prevista: US$ 0/mês**, permanecendo em Workers Free/D1 Free e dentro das franquias.
+- **PicPay/API e canal de aviso: custo ainda não confirmado.**
+- **Total ponta a ponta: não pode ser garantido como zero ainda.** Nenhuma contratação, assinatura nova ou upgrade será feita sem comprovar a condição gratuita.
+- Referência de carga: 1.440 gatilhos/dia para consulta por minuto. Plano/cotas livres da conta pessoal e CPU ainda precisam de prova antes de publicar.
 
-**Um painel ou lembrete manual não será anunciado como entrega completa:** o aceite exige aplicar os créditos automaticamente e pagar a fatura no dia 10 pelo canal autorizado. A primeira etapa técnica deve ser uma prova de viabilidade dessas operações, antes de construir a aplicação.
+Fontes e cálculo estão no [documento de implantação](docs/implantacao.md).
 
-## Escopo fechado
+## Planejamento e continuidade
 
-Inclui apenas aplicação automática do saldo, prioridade Turbinado → Cartão, pagamento integral no dia 10 e uma tela mínima de estado/erro. Retomada, conciliação e proteção contra duplicidade são parte dessas mesmas funções.
+| Sprint | Entrega | Condição |
+|---|---|---|
+| **S0** | Elegibilidade/API, operações oficiais, capacidade e custo zero; arquitetura local. | Bloqueio atual de acesso/contratos; apenas documentação por enquanto. |
+| **S1** | Aplicação automática e recuperação, **sem interface**. | Aceite de Pedro e prova transacional da S0. |
+| **S2** | Pagamento integral no dia 10 e conciliação, **sem interface**. | Operação oficialmente suportada e saldo apto. |
+| **S3+ futura** | [#8: interface opcional de acompanhamento e acesso](https://github.com/PHnsilva/fluxo-financeiro/issues/8). | Automação aceita primeiro; não bloqueia S1/S2. |
 
-Ficam fora orçamento pessoal, categorias de despesas, relatórios, metas, recomendações de investimento, múltiplos usuários, IA, cache, novas assinaturas e integração Bradesco. Não usar senha/PIN, automação de tela bancária ou APIs privadas obtidas por engenharia reversa.
+Issues e dependências estão no [Projects privado](https://github.com/users/PHnsilva/projects/16). Sem datas presumidas.
 
-## Repositório e entrega
+Canônico: `PHnsilva/fluxo-financeiro`, privado, com cópia local em `C:\Users\peecs\Documents\ChatGPT\fluxo-financeiro`. O duplicado vazio `PHnsilva/financeiro` foi arquivado reversivelmente.
 
-- **Canônico:** [PHnsilva/fluxo-financeiro](https://github.com/PHnsilva/fluxo-financeiro), privado.
-- **Duplicado:** `PHnsilva/financeiro` estava vazio, sem branches, issues, PRs ou releases; foi arquivado de forma reversível. Não houve exclusão.
-- **Cópia local canônica:** `C:\Users\peecs\Documents\ChatGPT\fluxo-financeiro`.
-- **Revisão:** atualizar o [PR #7](https://github.com/PHnsilva/fluxo-financeiro/pull/7); Pedro valida tecnologias e escopo e faz o merge antes de iniciar implementação.
-- **Backlog:** [#2 regras](https://github.com/PHnsilva/fluxo-financeiro/issues/2), [#3 viabilidade oficial](https://github.com/PHnsilva/fluxo-financeiro/issues/3), [#4 hospedagem](https://github.com/PHnsilva/fluxo-financeiro/issues/4), [#5 aplicação automática](https://github.com/PHnsilva/fluxo-financeiro/issues/5), [#6 pagamento](https://github.com/PHnsilva/fluxo-financeiro/issues/6).
-
-Não fazer merge, deploy, conexão de conta financeira ou movimentações reais como consequência da aprovação documental. Operações financeiras reais exigem o canal oficial e autorização específica.
+**Somente documentação nesta entrega.** Pedro valida e faz o merge antes da implementação. Não houve deploy, recurso cloud, cadastro OAuth PicPay ou movimentação. Publicação e operações reais exigem autorização específica.
 
 ## Reproduzir o diagrama
 
-Python 3.12 e Pillow 13.0.0 (MIT-CMU), somente para geração local:
+A estrutura foi gerada com a ferramenta PlantUML local do [SlothEngineer](https://github.com/PHnsilva/SlothEngineer), a referência encontrada nos repositórios pessoais. O acabamento glassmorphism, a profundidade dos cards e os logos oficiais são uma camada vetorial local. Não há geração de ícones por IA nem redesenho das marcas.
+
+Com Node.js e npm disponíveis:
 
 ```powershell
-python -m pip install -r tools/documentacao/requirements.txt
-python tools/documentacao/implantacao.py
+npm install --prefix tools/documentacao
+node tools/documentacao/implantacao.mjs
 ```
 
-As primitivas de desenho foram reaproveitadas das ferramentas da Siderúrgica por solicitação de Pedro, sem dados corporativos. O gerador apenas salva SVG/PNG.
+O SVG estrutural está versionado. Para regenerá-lo após editar o PlantUML, veja [procedimento, fontes e licenças](docs/implantacao.md#7-ícones-e-reprodução). Os geradores são ferramentas de documentação; não são implementação do sistema financeiro.

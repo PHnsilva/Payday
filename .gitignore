@@ -6,3 +6,4 @@ __pycache__/
 .dev.vars
 .wrangler/
 work/
+node_modules/
