@@ -17,7 +17,9 @@ npm.cmd run picpay -- read piggy_list
 
 `register` é uma ação explícita e recusa cadastrar de novo se já houver configuração protegida. O fluxo `login` usa o cadastro próprio, PKCE S256 e callback em `127.0.0.1:43971/callback`. O titular abre o endereço temporário de `work/picpay/login-url.txt` no navegador normal deste computador. Não é necessário publicar callback ou abrir portas da rede.
 
-O login aguarda 15 minutos, verifica state/emissor e troca o código diretamente com o PicPay. O endereço temporário perde validade quando a sessão termina; não deve ser copiado para issues ou PRs.
+O login aguarda 15 minutos, verifica state/emissor e troca o código diretamente com o PicPay. Abra `http://127.0.0.1:43971/` para a página local de configuração, com botão para o banco e QR para usar a câmera do celular. O endereço temporário perde validade quando a sessão termina; não deve ser copiado para issues ou PRs.
+
+No celular, o retorno `127.0.0.1:43971/callback` aponta para o próprio aparelho e pode não abrir. A alternativa preparada é copiar esse endereço completo para a barra do navegador **do computador que está executando o cliente**, sem enviá-lo pelo chat. O segredo PKCE permanece no processo local, e o código só é aceito com estado e emissor corretos. Este fluxo entre dispositivos ainda precisa ser validado com a autenticação real; não afirmar que o banco o suporta antes desse teste.
 
 Credenciais e resultados financeiros ficam criptografados por DPAPI, vinculados ao usuário Windows, em `work/picpay/*.dpapi`, ignorado pelo Git. Não copiar a pasta para cloud: o mecanismo de proteção e renovação do Worker exige implementação própria. Não se imprime token, segredo ou resultado financeiro no terminal.
 
@@ -27,7 +29,8 @@ Credenciais e resultados financeiros ficam criptografados por DPAPI, vinculados 
 - MCP sem credencial retornou HTTP 401.
 - **Cadastro dinâmico próprio aceito** pelo PicPay, solicitando apenas `openid wallet.read piggy_bank.read` e cliente público com PKCE. Isso supera a dúvida sobre aceitação técnica do cadastro; não comprova escrita, autonomia recorrente ou preço do produto transacional.
 - A primeira tentativa foi aceita pelo servidor, mas falhou no armazenamento local por conflito de módulos entre PowerShell 7 e Windows PowerShell. Um novo cadastro foi necessário; o primeiro não recebeu consentimento bancário. Não imprimir identificadores de nenhum deles. O armazenamento foi corrigido e passa por teste de ida e volta antes de qualquer novo cadastro.
-- Segundo cadastro guardado com sucesso por DPAPI; callback local iniciado para autenticação do titular. Ainda pendente: concluir login e obter o catálogo autenticado.
+- Segundo cadastro guardado com sucesso por DPAPI; callback local iniciado para autenticação do titular. A primeira sessão de login expirou sem retorno e foi renovada usando o mesmo cadastro, sem criar outro cliente. Ainda pendente: concluir login e obter o catálogo autenticado.
+- As consultas de carteira, cofrinhos e faturas pelo plugin ChatGPT foram efetivamente chamadas: todas retornaram a restrição de lista VIP. Esse é um resultado do perfil do plugin; não comprova a resposta do cliente próprio.
 
 ## Limites já identificados
 
@@ -41,6 +44,6 @@ Credenciais e resultados financeiros ficam criptografados por DPAPI, vinculados 
 
 ## Verificação
 
-`npm.cmd test` executa testes locais de bloqueio de escrita, sessão/versão MCP, HTTP 429 sem repetição, SSE e paginação inválida. A sondagem real e o cadastro são testes de integração separados, sem movimentações. Fontes: [PicPay MCP](https://houston-campaign-cdn.picpay.com/campaigns_repository/com.picpay/houston/content_hub/docs-59f87146.html) e [autorização MCP HTTP](https://modelcontextprotocol.io/specification/2025-06-18/basic/authorization).
+`npm.cmd test` passa oito testes nesta branch: bloqueio de escrita, sessão/versão MCP, HTTP 429 sem repetição, SSE, paginação e validação do callback. A página local retorna HTTP 200 e contém o QR; callback com estado inválido retorna 400 sem trocar código por token. A sondagem real e o cadastro são testes de integração separados, sem movimentações. QR local: qrcode 1.5.4 (MIT), ferramenta de configuração, sem serviço pago. Fontes: [PicPay MCP](https://houston-campaign-cdn.picpay.com/campaigns_repository/com.picpay/houston/content_hub/docs-59f87146.html) e [autorização MCP HTTP](https://modelcontextprotocol.io/specification/2025-06-18/basic/authorization).
 
 ![Conexão local implementada](diagramas/conexao-local.png)
