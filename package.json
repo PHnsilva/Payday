@@ -3,9 +3,16 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=24" },
+  "engines": {
+    "node": ">=24"
+  },
   "scripts": {
     "test": "node --test tests/*.test.mjs",
+    "check": "tsc --noEmit",
+    "simulate": "node tools/simular-aplicacao.mjs",
     "picpay": "node tools/integracao/picpay.mjs"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3"
   }
 }

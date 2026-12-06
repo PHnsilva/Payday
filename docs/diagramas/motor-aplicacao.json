@@ -1,0 +1,18 @@
+{
+  "version":1,"diagram":"activity","title":"Aplicação dos créditos · motor local implementado",
+  "summary":"Regras executadas com banco simulado e diário SQL local. Escrita real PicPay depende de contrato e autorização; não está habilitada.",
+  "lanes":[{"id":"motor","name":"Motor TypeScript / diário SQL"}],
+  "nodes":[
+    {"id":"start","type":"initial","lane":"motor"},
+    {"id":"claim","type":"action","lane":"motor","name":"Coordenar a conta e conciliar intenção pendente"},
+    {"id":"snapshot","type":"action","lane":"motor","name":"Consultar saldo, capacidade e pagamento ativo"},
+    {"id":"decision","type":"decision","lane":"motor","name":"Dados confiáveis e saldo positivo?"},
+    {"id":"stop","type":"action","lane":"motor","name":"Registrar zero confirmado ou motivo da pendência"},
+    {"id":"plan","type":"action","lane":"motor","name":"Turbinado até capacidade; só excedente no Cartão"},
+    {"id":"persist","type":"action","lane":"motor","name":"Persistir intenção e chave idempotente"},
+    {"id":"apply","type":"action","lane":"motor","name":"Executar no adaptador simulado e conferir resultado"},
+    {"id":"finish","type":"final","lane":"motor"}
+  ],
+  "flows":[{"from":"start","to":"claim"},{"from":"claim","to":"snapshot"},{"from":"snapshot","to":"decision"},{"from":"decision","to":"stop","guard":"zero ou pendência"},{"from":"decision","to":"plan","guard":"saldo apto"},{"from":"plan","to":"persist"},{"from":"persist","to":"apply"},{"from":"apply","to":"stop"},{"from":"stop","to":"finish"}],
+  "presentation":{"theme":"expressive","icons":false}
+}

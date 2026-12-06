@@ -1,0 +1,33 @@
+# Motor de aplicação implementado
+
+O motor em TypeScript já aplica a regra Turbinado primeiro, Cartão no excedente e carteira zerada somente após consulta confirmada. Está implementado e testado localmente, sem ligação de escrita com o banco.
+
+```powershell
+npm.cmd ci --ignore-scripts
+npm.cmd run check
+npm.cmd test
+npm.cmd run simulate
+```
+
+A simulação usa dinheiro fictício e SQLite em memória, sem qualquer requisição de rede. O adaptador D1 usa as mesmas instruções SQL testadas localmente; o serviço Cloudflare não foi criado nem testado remotamente.
+
+## Comportamento entregue
+
+- Valores em centavos inteiros e conversão estrita dos valores em reais, sem arredondamento de ponto flutuante.
+- Capacidade desconhecida, informação antiga, falta de idempotência oficial ou pagamento em andamento interrompem novos aportes com motivo explícito.
+- O diário persiste uma intenção antes da chamada; resposta incerta mantém a intenção para conciliação pela mesma chave. Não cria outro aporte como se o primeiro tivesse falhado.
+- Reconsulta depois do aporte no Turbinado antes de decidir o excedente. No máximo duas operações por invocação; crédito novo remanescente não vira sucesso.
+- Coordenação persistente por conta, com lease e verificação de dono. Reinício preserva a operação ativa. Registro e limpeza da confirmação usam batch transacional.
+- Confirmação parcial/divergente, pendência e erro de rede não são declarados sucesso. Rejeição do banco conserva a intenção até conciliação/intervenção.
+
+## Verificação e limites
+
+16 testes passam nesta etapa: nove de regras/execução, dois de SQL/coordenação e cinco do cliente MCP. TypeScript 5.9.3, licença Apache-2.0, é dependência de desenvolvimento; Node 24 executa os testes sem um compilador de runtime. Não há biblioteca paga, pipeline, deploy ou conexão com conta cloud.
+
+O motor depende de contratos ainda a provar no PicPay: capacidade oficial de aporte, consulta por chave idempotente e confirmação de resultado. Os testes simulam esses contratos; não provam que o banco os oferece. A persistência foi validada com SQLite e o contrato D1, não com D1 remoto. Sem esses contratos, o adaptador real não pode habilitar escrita.
+
+A CLI MCP de leitura é separada do motor; sua existência não habilita transferências. O cliente próprio foi cadastrado e sua autenticação depende da confirmação pessoal no PicPay. O plugin conectado ao ChatGPT retornou restrição de lista VIP ao testar carteira/cofrinhos/faturas; isso é um limite observado daquele perfil, não prova sobre o cliente próprio.
+
+Rastreabilidade: UC01/CT01, UC03/CT03-CT07 e issue #5. Pagamento da fatura será outra entrega, issue #6, usando a mesma coordenação por conta.
+
+![Fluxo local](diagramas/motor-aplicacao.png)
