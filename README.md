@@ -4,7 +4,7 @@
 
 ## Implementação em andamento — 06/12/2026
 
-- [PR #9: cliente próprio MCP/OAuth local](https://github.com/PHnsilva/fluxo-financeiro/pull/9): autenticação concluída, quatro consultas reais e renovação automática testadas. Credenciais protegidas por DPAPI; escrita bloqueada. O catálogo ampliado aguarda consentimento separado.
+- [PR #9: cliente próprio MCP/OAuth local](https://github.com/PHnsilva/fluxo-financeiro/pull/9): autenticação concluída, quatro consultas reais e renovação automática testadas. Credenciais protegidas por DPAPI; escrita bloqueada. Consentimento ampliado concluído; o servidor continua expondo apenas consultas (17 ferramentas).
 - [PR #10: motor de aplicação e recuperação](https://github.com/PHnsilva/fluxo-financeiro/pull/10): TypeScript, diário SQL/D1 e simulação executável; testado localmente, sem escrita bancária ligada.
 - [PR #11: planejamento da fatura](https://github.com/PHnsilva/fluxo-financeiro/pull/11): calcula apenas o necessário no dia 10 e bloqueia pendência/duplicidade; executor bancário ainda pendente.
 

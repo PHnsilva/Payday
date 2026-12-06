@@ -7,6 +7,7 @@ import { ReadOnlyMcp } from '../../src/integracao/mcp.mjs';
 import { validateCallback } from '../../src/integracao/oauth-callback.mjs';
 import { createStore, protect } from '../../src/integracao/windows-store.mjs';
 import { refreshSession } from '../../src/integracao/oauth-session.mjs';
+import { PROJECT_SCOPES, assessCapabilities } from '../../src/integracao/capabilities.mjs';
 
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../..');
 const config=JSON.parse(await fs.readFile(path.join(root,'config/picpay.json'),'utf8'));
@@ -36,7 +37,7 @@ const command=process.argv[2]||'discover';
 const capabilityProfile=command.endsWith('-capabilities')||process.argv.includes('--capabilities');
 const profileName=name=>capabilityProfile&&['client','tokens'].includes(name)?name+'-capabilities':name;
 const profileStore={load:name=>load(profileName(name)),save:(name,value)=>save(profileName(name),value)};
-const requestedScopes=capabilityProfile?['openid','wallet.read','piggy_bank.read','piggy_bank.write','pix.read','pix.write']:config.scopes;
+const requestedScopes=capabilityProfile?PROJECT_SCOPES:config.scopes;
 try {
   if(command==='discover') {
     const data=await metadata();
@@ -117,7 +118,7 @@ try {
     await mcp.initialize();
     if(command==='tools') {
       const catalog=await mcp.listTools();
-      const report={checkedAt:new Date().toISOString(),grantedScope:tokens.scope||'Não informado pelo banco',observedLimits:mcp.observedLimits,tools:catalog.map(({name,description,inputSchema,annotations})=>({name,description,inputSchema,annotations}))};
+      const report={checkedAt:new Date().toISOString(),grantedScope:tokens.scope||'Não informado pelo banco',assessment:assessCapabilities(catalog,tokens.scope),observedLimits:mcp.observedLimits,tools:catalog.map(({name,description,inputSchema,annotations})=>({name,description,inputSchema,annotations}))};
       await fs.writeFile(path.join(local,capabilityProfile?'tools-capabilities.json':'tools.json'),JSON.stringify(report,null,2));
       console.log(JSON.stringify(report,null,2));
     } else if(command==='inspect') {

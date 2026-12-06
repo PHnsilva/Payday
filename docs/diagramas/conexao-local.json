@@ -2,7 +2,7 @@
   "version": 1,
   "title": "Fluxo Financeiro · cliente MCP próprio",
   "environment": "Computador pessoal · implementado localmente, sem deploy",
-  "summary": "Autenticação, quatro consultas reais e renovação testadas. Perfil ampliado separado aguarda consentimento para listar capacidades. Sem movimentações ou deploy.",
+  "summary": "Autenticação ampliada e renovação concluídas. O banco concedeu os escopos pedidos, mas expõe 17 consultas e nenhum contrato transacional. Sem movimentações ou deploy.",
   "nodes": [
     {
       "id": "pc",
@@ -36,7 +36,7 @@
       "id": "picpay",
       "name": "MCP oficial PicPay",
       "technology": "HTTPS · OAuth",
-      "responsibility": "17 ferramentas no perfil de leitura. Catálogo ampliado aguarda consentimento.",
+      "responsibility": "Consentimento ampliado concluído. Catálogo retorna 17 consultas; movimentações não expostas.",
       "status": "pendente"
     }
   ],
@@ -49,7 +49,7 @@
     {
       "from": "client",
       "to": "picpay",
-      "label": "Descobre, cadastra e autentica",
+      "label": "Autentica, renova e consulta",
       "technology": "OAuth + MCP"
     }
   ]
