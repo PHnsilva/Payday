@@ -1,0 +1,8 @@
+{
+  "resource": "https://mcp.svc.picpay.com/v2/mcp",
+  "resourceMetadata": "https://mcp.svc.picpay.com/.well-known/oauth-protected-resource/v2/mcp",
+  "authorizationMetadata": "https://mcp.svc.picpay.com/.well-known/oauth-authorization-server/v2/mcp",
+  "redirectUri": "http://127.0.0.1:43971/callback",
+  "scopes": ["openid", "wallet.read", "piggy_bank.read"],
+  "protocolVersion": "2025-06-18"
+}

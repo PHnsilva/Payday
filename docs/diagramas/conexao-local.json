@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "title": "Fluxo Financeiro · cliente MCP próprio",
+  "environment": "Computador pessoal · implementado localmente, sem deploy",
+  "summary": "Cliente próprio cadastrado no PicPay. Autenticação do titular pendente; consultas somente após consentimento. Sem operações financeiras nesta etapa.",
+  "nodes": [{"id":"pc","name":"Windows pessoal","technology":"Node.js 24"}],
+  "instances": [
+    {"id":"client","parent":"pc","kind":"container","name":"Cliente MCP de leitura","technology":"JavaScript · HTTP / JSON-RPC","responsibility":"Descobre o servidor, autentica com PKCE e lista as ferramentas.","details":"Implementado e testado localmente. Bloqueia tools de escrita."},
+    {"id":"vault","parent":"pc","kind":"container","role":"database","name":"Credenciais protegidas","technology":"Windows DPAPI","responsibility":"Protege cadastro próprio, tokens e resultado das consultas.","details":"Pasta local ignorada pelo Git; não é armazenamento cloud."}
+  ],
+  "externals":[{"id":"picpay","name":"MCP oficial PicPay","technology":"HTTPS · OAuth","responsibility":"Cadastro aceito. Login pessoal e catálogo autenticado ainda pendentes.","status":"pendente"}],
+  "relationships":[
+    {"from":"client","to":"vault","label":"Protege e recupera configuração"},
+    {"from":"client","to":"picpay","label":"Descobre, cadastra e autentica","technology":"OAuth + MCP"}
+  ]
+}
