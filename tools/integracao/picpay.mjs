@@ -8,6 +8,7 @@ import { validateCallback } from '../../src/integracao/oauth-callback.mjs';
 import { createStore, protect } from '../../src/integracao/windows-store.mjs';
 import { refreshSession } from '../../src/integracao/oauth-session.mjs';
 import { PROJECT_SCOPES, assessCapabilities } from '../../src/integracao/capabilities.mjs';
+import { inspectTokenMetadata } from '../../src/integracao/token-diagnostic.mjs';
 
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../..');
 const config=JSON.parse(await fs.readFile(path.join(root,'config/picpay.json'),'utf8'));
@@ -112,6 +113,17 @@ try {
   } else if(command==='refresh') {
     const previous=await profileStore.load('tokens');const tokens=await session();
     console.log(JSON.stringify({refreshed:previous.access_token!==tokens.access_token,expiresIn:tokens.expires_in,hasRefreshToken:Boolean(tokens.refresh_token),scope:tokens.scope}));
+  } else if(command==='diagnose') {
+    const tokens=await session();const client=await profileStore.load('client');
+    const report={checkedAt:new Date().toISOString(),token:inspectTokenMetadata(tokens,client,config.resource),probes:[]};
+    // Somente negociação e catálogo. Não há tools/call nem alteração de escopo.
+    for(const protocolVersion of ['2025-06-18','2025-11-25']){
+      const mcp=new ReadOnlyMcp({...config,protocolVersion},tokens.access_token);
+      const initialized=await mcp.initialize();const catalog=await mcp.listTools();
+      report.probes.push({requestedVersion:protocolVersion,negotiatedVersion:initialized.protocolVersion,serverInfo:initialized.serverInfo,assessment:assessCapabilities(catalog,tokens.scope),toolNames:catalog.map(tool=>tool.name),observedLimits:mcp.observedLimits});
+    }
+    await fs.writeFile(path.join(local,capabilityProfile?'diagnostic-capabilities.json':'diagnostic.json'),JSON.stringify(report,null,2));
+    console.log(JSON.stringify(report,null,2));
   } else if(command==='tools'||command==='read'||command==='inspect') {
     const tokens=await session();
     const mcp=new ReadOnlyMcp(config,tokens.access_token);
@@ -144,5 +156,5 @@ try {
       await save('read-'+name.replaceAll('_','-'),{tool:name,result,checkedAt:new Date().toISOString()});
       console.log(JSON.stringify({tool:name,isError:result.isError===true,stored:'Resultado protegido com DPAPI; sem valores pessoais no terminal.'}));
     }
-  }else throw new Error('Comandos: discover, register, register-capabilities, login, login-capabilities, refresh, tools, inspect, read <consulta>. Perfil ampliado: --capabilities.');
+  }else throw new Error('Comandos: discover, register, register-capabilities, login, login-capabilities, refresh, diagnose, tools, inspect, read <consulta>. Perfil ampliado: --capabilities.');
 }catch(error){console.error(error instanceof Error?error.message:'Falha de integração.');process.exitCode=1;}

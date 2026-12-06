@@ -38,6 +38,23 @@ Pedro confirmou Limite Aprovado. A regra de pagamento automático exclusiva de q
 
 Obter contratos oficiais acessíveis ao cliente para aporte, resgate e quitação da fatura, com capacidade monetária, dívida restante, resultado/idempotência, condições de consentimento recorrente e custo zero verificável. Não assumir que outro pedido idêntico de permissões resolve a ausência de ferramentas. Mensagens ao suporte, movimentações e deploy dependem de autorização própria; nenhuma dessas ações foi realizada.
 
+## Implementação existente e restante
+
+| Parte | Estado real |
+| --- | --- |
+| Cliente MCP/OAuth local — PR #9 | Consultas e renovação verificadas no banco; diagnóstico de escopos e catálogo executável |
+| Motor de aplicação — PR #10 | Coordenação, intenção persistente, recuperação e prioridade Turbinado/Cartão implementadas; banco simulado nos testes |
+| Diário D1 — PR #10 | SQL e adaptador implementados; testes locais com SQLite, sem banco D1 remoto criado |
+| Planejador da fatura — PR #11 | Calcula etapas, dia 10 em São Paulo e condições de bloqueio; ainda não executa resgate/pagamento |
+| Adaptadores financeiros reais | Não implementados: faltam os contratos oficiais de aporte/resgate/pagamento e dados de capacidade/dívida restante |
+| Executor e conciliação da fatura | Não implementados: precisam executar/retomar etapas e confirmar quitação sem duplicidade |
+| Worker agendado e credenciais cloud | Não implementados: faltam entrypoint, configuração, armazenamento/rotação segura e integração com os motores |
+| Produção | Sem deploy, agendamento ativo ou dinheiro movimentado |
+
+Portanto, o sistema completo ainda não funciona de ponta a ponta. Os testes das regras não são testes de transações bancárias reais. O bloqueio externo atual e os itens de código restantes são distintos.
+
+O diagnóstico de HTTP/token e a ajuda oficial convergem para um MCP de consulta. [Evidências e conclusão](conexao-local.md). A [ajuda do banco](https://meajuda.picpay.com/hc/pt-br/articles/54860607226003-O-que-%C3%A9-o-PicPay-no-Claude-e-o-que-d%C3%A1-pra-consultar) exclui movimentações nessa integração; não resolver isso pedindo os mesmos escopos novamente.
+
 ## 2. Tecnologia e hospedagem definidas
 
 | Componente | Escolha inicial | Justificativa |
