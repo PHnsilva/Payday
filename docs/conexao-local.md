@@ -12,6 +12,18 @@ Mesmo após a concessão ampliada, tools/list retornou **17 ferramentas, todas d
 
 Nenhum aporte, resgate, preparação de Pix ou pagamento foi chamado. Não foi comprovado canal para executar a automação completa. O bloqueio atual é a ausência de contratos transacionais expostos, não uma nova autorização pendente do titular.
 
+## Diagnóstico adicional solicitado por Pedro
+
+Os escopos da resposta OAuth coincidem com os contidos no JWT. Emissor, audiência e cliente correspondem ao recurso/cadastro próprio; token não expirado. O recurso aceitou a credencial com HTTP 200. Essa inspeção não verifica assinatura localmente nem copia identificadores ou upstream_claims.
+
+Requisições HTTP diretas, independentes do parser do cliente, testaram 2025-06-18 e 2025-11-25: ambas foram aceitas e retornaram uma única página com as mesmas 17 consultas. Uma sondagem adicional de negociação MCP Apps/elicitation também retornou 17 consultas. Não há página omitida, filtro local de escrita ou evidência de exigência de interface explicando a diferença. O servidor se identificou como PicPay MCP Gateway 3.2.4. Nenhuma dessas sondagens chamou ferramenta financeira.
+
+A [ajuda oficial do PicPay](https://meajuda.picpay.com/hc/pt-br/articles/54860607226003-O-que-%C3%A9-o-PicPay-no-Claude-e-o-que-d%C3%A1-pra-consultar) descreve essa integração MCP como consulta e exclui Pix, pagamentos, investimentos/resgates e movimentação. Isso é consistente com o servidor observado, embora a landing page e os escopos sugiram recursos mais amplos. O PicPay não explica publicamente a razão de anunciar escrita sem expô-la nesse catálogo; não atribuir a um flag específico ou erro interno sem evidência.
+
+**Conclusão prática:** a autenticação e o consentimento funcionam. O MCP disponível não entrega as operações necessárias à automação. Trocar a versão negociada ou repetir autorização não resolveu. A implementação não pode criar ferramentas no servidor do banco. Para concluir exatamente o escopo, é necessário um canal oficial transacional acessível ao cliente pessoal, incluindo contratos, idempotência, confirmação e condições de custo. Nenhum canal equivalente foi comprovado nesta rodada; não apresentar programação nativa parcial como entrega integral.
+
+[Evidências sem dados pessoais](evidencias/picpay-mcp-2026-12-06.json). O comando npm.cmd run picpay -- diagnose --capabilities reproduz a inspeção do token e as duas negociações sem executar tools/call. A sondagem UI foi somente diagnóstica: não há host interativo implementado ou movimento autorizado.
+
 ## Dados e limites que faltam
 
 - A lista de cofrinhos não informou capacidade monetária restante do Turbinado. O campo limite_atingido indica limite de quantidade de cofrinhos, não teto monetário.
@@ -32,6 +44,7 @@ Use Node 24 ou superior e npm.cmd ci --ignore-scripts. O cadastro de cliente é 
 | inspect | Consultar carteira, cofrinhos e fatura atual; proteger resultados |
 | refresh | Renovar a sessão do perfil inicial |
 | login-capabilities | Autenticar o perfil ampliado, quando realmente necessário |
+| diagnose --capabilities | Conferir escopos no token, vínculo ao cliente/recurso e catálogo em duas versões |
 | tools --capabilities | Listar catálogo ampliado e avaliar escopos/operações |
 | refresh --capabilities | Renovar o perfil ampliado sem ampliar consentimento |
 
@@ -53,7 +66,7 @@ Credenciais e respostas financeiras ficam protegidas por DPAPI em work/picpay, i
 
 Timeout local de 30 segundos, resposta de até 2 MB e catálogo de até 500 ferramentas são proteções do cliente, não limites anunciados pelo PicPay. HTTP 429 expõe Retry-After sem repetição automática. A renovação preserva consentimento e grava eventual refresh token rotacionado.
 
-Nesta branch, 15 testes passam, cobrindo MCP, callback, renovação, relatório de capacidades e bloqueio de escrita. Consultas, renovação e catálogo ampliado também foram verificados no canal oficial. O motor de aplicação e o planejamento da fatura estão nos PRs #10/#11; seus adaptadores transacionais permanecem desconectados.
+Nesta branch, 18 testes passam, cobrindo MCP, callback, renovação, relatório de capacidades e bloqueio de escrita. Consultas, renovação e catálogo ampliado também foram verificados no canal oficial. O motor de aplicação e o planejamento da fatura estão nos PRs #10/#11; seus adaptadores transacionais permanecem desconectados.
 
 ![Conexão local](diagramas/conexao-local.png)
 

@@ -1,0 +1,251 @@
+{
+  "checkedAt": "2026-12-06T18:18:33.435Z",
+  "method": "Negociação e listagem somente; nenhum tools/call financeiro.",
+  "tokenMetadata": {
+    "format": "jwt",
+    "reportedScopes": [
+      "consumer_id",
+      "openid",
+      "piggy_bank.read",
+      "piggy_bank.write",
+      "pix.read",
+      "pix.write",
+      "wallet.read"
+    ],
+    "claimScopes": [
+      "consumer_id",
+      "openid",
+      "piggy_bank.read",
+      "piggy_bank.write",
+      "pix.read",
+      "pix.write",
+      "wallet.read"
+    ],
+    "scopesAgree": true,
+    "issuerMatches": true,
+    "audienceMatches": true,
+    "clientMatches": true,
+    "notExpired": true,
+    "signatureVerifiedLocally": false
+  },
+  "probes": [
+    {
+      "requestedVersion": "2025-06-18",
+      "uiNegotiationProbe": false,
+      "requests": [
+        {
+          "method": "initialize",
+          "status": 200,
+          "contentType": "text/event-stream",
+          "hasChallenge": false,
+          "hasSessionId": false
+        },
+        {
+          "method": "notifications/initialized",
+          "status": 202,
+          "contentType": "application/json",
+          "hasChallenge": false,
+          "hasSessionId": false
+        },
+        {
+          "method": "tools/list",
+          "status": 200,
+          "contentType": "text/event-stream",
+          "hasChallenge": false,
+          "hasSessionId": false
+        }
+      ],
+      "negotiatedVersion": "2025-06-18",
+      "serverInfo": {
+        "name": "PicPay MCP Gateway",
+        "version": "3.2.4"
+      },
+      "serverCapabilities": {
+        "experimental": {},
+        "logging": {},
+        "prompts": {
+          "listChanged": true
+        },
+        "resources": {
+          "subscribe": false,
+          "listChanged": true
+        },
+        "tools": {
+          "listChanged": true
+        },
+        "extensions": {
+          "io.modelcontextprotocol/ui": {}
+        }
+      },
+      "pages": 1,
+      "hasNextCursor": false,
+      "toolNames": [
+        "balance_account_get",
+        "bills_slips_list",
+        "cards_invoice_get",
+        "cards_invoice_summary_get",
+        "cards_invoice_transactions_list",
+        "cards_invoices_list",
+        "cards_list",
+        "investments_list",
+        "open_finance_connected_accounts_list",
+        "open_finance_credit_card_transactions_list",
+        "open_finance_prepaid_balance_get",
+        "open_finance_prepaid_transactions_list",
+        "piggy_list",
+        "pix_contacts_list",
+        "pix_keys_list",
+        "pix_limits_get",
+        "statements_list"
+      ],
+      "declaredReadOnly": 17
+    },
+    {
+      "requestedVersion": "2025-11-25",
+      "uiNegotiationProbe": false,
+      "requests": [
+        {
+          "method": "initialize",
+          "status": 200,
+          "contentType": "text/event-stream",
+          "hasChallenge": false,
+          "hasSessionId": false
+        },
+        {
+          "method": "notifications/initialized",
+          "status": 202,
+          "contentType": "application/json",
+          "hasChallenge": false,
+          "hasSessionId": false
+        },
+        {
+          "method": "tools/list",
+          "status": 200,
+          "contentType": "text/event-stream",
+          "hasChallenge": false,
+          "hasSessionId": false
+        }
+      ],
+      "negotiatedVersion": "2025-11-25",
+      "serverInfo": {
+        "name": "PicPay MCP Gateway",
+        "version": "3.2.4"
+      },
+      "serverCapabilities": {
+        "experimental": {},
+        "logging": {},
+        "prompts": {
+          "listChanged": true
+        },
+        "resources": {
+          "subscribe": false,
+          "listChanged": true
+        },
+        "tools": {
+          "listChanged": true
+        },
+        "extensions": {
+          "io.modelcontextprotocol/ui": {}
+        }
+      },
+      "pages": 1,
+      "hasNextCursor": false,
+      "toolNames": [
+        "balance_account_get",
+        "bills_slips_list",
+        "cards_invoice_get",
+        "cards_invoice_summary_get",
+        "cards_invoice_transactions_list",
+        "cards_invoices_list",
+        "cards_list",
+        "investments_list",
+        "open_finance_connected_accounts_list",
+        "open_finance_credit_card_transactions_list",
+        "open_finance_prepaid_balance_get",
+        "open_finance_prepaid_transactions_list",
+        "piggy_list",
+        "pix_contacts_list",
+        "pix_keys_list",
+        "pix_limits_get",
+        "statements_list"
+      ],
+      "declaredReadOnly": 17
+    },
+    {
+      "requestedVersion": "2025-11-25",
+      "uiNegotiationProbe": true,
+      "requests": [
+        {
+          "method": "initialize",
+          "status": 200,
+          "contentType": "text/event-stream",
+          "hasChallenge": false,
+          "hasSessionId": false
+        },
+        {
+          "method": "notifications/initialized",
+          "status": 202,
+          "contentType": "application/json",
+          "hasChallenge": false,
+          "hasSessionId": false
+        },
+        {
+          "method": "tools/list",
+          "status": 200,
+          "contentType": "text/event-stream",
+          "hasChallenge": false,
+          "hasSessionId": false
+        }
+      ],
+      "negotiatedVersion": "2025-11-25",
+      "serverInfo": {
+        "name": "PicPay MCP Gateway",
+        "version": "3.2.4"
+      },
+      "serverCapabilities": {
+        "experimental": {},
+        "logging": {},
+        "prompts": {
+          "listChanged": true
+        },
+        "resources": {
+          "subscribe": false,
+          "listChanged": true
+        },
+        "tools": {
+          "listChanged": true
+        },
+        "extensions": {
+          "io.modelcontextprotocol/ui": {}
+        }
+      },
+      "pages": 1,
+      "hasNextCursor": false,
+      "toolNames": [
+        "balance_account_get",
+        "bills_slips_list",
+        "cards_invoice_get",
+        "cards_invoice_summary_get",
+        "cards_invoice_transactions_list",
+        "cards_invoices_list",
+        "cards_list",
+        "investments_list",
+        "open_finance_connected_accounts_list",
+        "open_finance_credit_card_transactions_list",
+        "open_finance_prepaid_balance_get",
+        "open_finance_prepaid_transactions_list",
+        "piggy_list",
+        "pix_contacts_list",
+        "pix_keys_list",
+        "pix_limits_get",
+        "statements_list"
+      ],
+      "declaredReadOnly": 17
+    }
+  ],
+  "sources": [
+    "https://meajuda.picpay.com/hc/pt-br/articles/54860607226003-O-que-%C3%A9-o-PicPay-no-Claude-e-o-que-d%C3%A1-pra-consultar"
+  ],
+  "reproduce": "npm.cmd run picpay -- diagnose --capabilities",
+  "limits": "A sondagem UI apenas testa negociação; não implementa host interativo. Assinatura JWT não verificada localmente; token aceito pelo recurso nas requisições HTTP 200."
+}
