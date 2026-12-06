@@ -1,0 +1,17 @@
+{
+  "version":1,"diagram":"activity","title":"Fatura do dia 10 · planejador local implementado",
+  "summary":"Somente cálculo de um plano, sem chamadas financeiras. Executor bancário e confirmação real permanecem pendentes.",
+  "lanes":[{"id":"plan","name":"Planejador TypeScript"}],
+  "nodes":[
+    {"id":"start","type":"initial","lane":"plan"},
+    {"id":"check","type":"action","lane":"plan","name":"Validar fatura, data de São Paulo e dados atuais"},
+    {"id":"ready","type":"decision","lane":"plan","name":"Fatura devida no dia 10 e canal comprovado?"},
+    {"id":"block","type":"action","lane":"plan","name":"Aguardar data, conciliar ou sinalizar bloqueio"},
+    {"id":"funds","type":"action","lane":"plan","name":"Calcular valor devido e recursos oficialmente aptos"},
+    {"id":"steps","type":"action","lane":"plan","name":"Planejar pagamento direto ou resgate somente do necessário"},
+    {"id":"confirm","type":"action","lane":"plan","name":"Incluir confirmação da fatura antes de reaplicar a sobra"},
+    {"id":"finish","type":"final","lane":"plan"}
+  ],
+  "flows":[{"from":"start","to":"check"},{"from":"check","to":"ready"},{"from":"ready","to":"block","guard":"não"},{"from":"ready","to":"funds","guard":"sim"},{"from":"funds","to":"steps"},{"from":"steps","to":"confirm"},{"from":"confirm","to":"finish"},{"from":"block","to":"finish"}],
+  "presentation":{"theme":"expressive","icons":false}
+}
