@@ -13,8 +13,8 @@ O planejador TypeScript calcula os passos do pagamento com dados fictícios ou f
 
 ## Verificação e continuidade
 
-`npm.cmd test` passa 24 testes nesta branch; `npm.cmd run check` passa. Oito testes novos cobrem datas UTC/São Paulo, pagamento direto versus resgate, uso da carteira, insuficiência, pendências e divergências. Testes de planejamento não comprovam pagamento bancário.
+`npm.cmd test` inclui oito testes específicos do planejador, além do motor, persistência e cliente; `npm.cmd run check` valida os tipos. Os testes do planejador cobrem datas UTC/São Paulo, pagamento direto versus resgate, uso da carteira, insuficiência, pendências e divergências. Testes de planejamento não comprovam pagamento bancário.
 
-Rastreabilidade: UC02/CT02, RN05-RN11 e issue #6. Ainda falta executor real de pagamento com idempotência e resultado oficial, além da autenticação do cliente próprio. O plugin do ChatGPT está conectado, mas suas consultas retornaram restrição de lista VIP.
+Rastreabilidade: UC02/CT02, RN05-RN11 e issue #6. Ainda falta executor real de resgate/pagamento com coordenação persistente, idempotência e conciliação do resultado oficial. O cliente próprio já autenticou e consultou dados; seu MCP não expôs movimentações mesmo com escopos concedidos. O Worker agendado e as credenciais cloud também não foram implementados.
 
 ![Planejador local](diagramas/planejamento-fatura.png)
