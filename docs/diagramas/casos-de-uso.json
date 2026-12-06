@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "diagram": "usecase",
+  "title": "Fluxo Financeiro · objetivos do escopo aprovado",
+  "system": "Automação PicPay · planejada e sem interface",
+  "summary": "Pedro é o beneficiário; PicPay executa as operações oficiais. Associações representam participação, não telas, gatilhos manuais ou integração já implementada.",
+  "actors": [
+    { "id": "pedro", "name": "Pedro" },
+    { "id": "picpay", "name": "PicPay oficial" }
+  ],
+  "useCases": [
+    { "id": "apply", "name": "UC01 · Aplicar créditos e zerar carteira" },
+    { "id": "pay", "name": "UC02 · Quitar fatura no dia 10" },
+    { "id": "recover", "name": "UC03 · Conciliar e recuperar falhas" }
+  ],
+  "relationships": [
+    { "type": "association", "from": "pedro", "to": "apply" },
+    { "type": "association", "from": "pedro", "to": "pay" },
+    { "type": "association", "from": "pedro", "to": "recover" },
+    { "type": "association", "from": "picpay", "to": "apply" },
+    { "type": "association", "from": "picpay", "to": "pay" },
+    { "type": "association", "from": "picpay", "to": "recover" }
+  ],
+  "presentation": { "theme": "expressive", "icons": false, "actorStyle": "outline" }
+}

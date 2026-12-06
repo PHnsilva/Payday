@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "diagram": "deployment",
+  "title": "Fluxo Financeiro · implantação planejada",
+  "environment": "Conta pessoal · nenhuma infraestrutura publicada",
+  "summary": "Sem interface: créditos no Turbinado 121% CDI e excedente no Cartão; fatura Platinum paga no dia 10. Integração financeira depende de contratos e acesso oficiais.",
+  "nodes": [
+    { "id": "cloudflare", "name": "Cloudflare", "role": "hosting", "technology": "Workers Free · conta pessoal", "status": "proposto" }
+  ],
+  "instances": [
+    { "id": "cron", "parent": "cloudflare", "kind": "container", "name": "Agendador", "technology": "Cron Triggers · UTC", "responsibility": "Invoca a rotina por minuto, se o PicPay permitir.", "status": "proposto" },
+    { "id": "worker", "parent": "cloudflare", "kind": "container", "name": "Automação financeira", "technology": "TypeScript · Cloudflare Workers", "responsibility": "Aplica créditos e coordena o pagamento do dia 10 com conciliação.", "details": "UC01 e UC02 · issues #5 e #6. Carteira R$ 0 após cada processamento. Sem frontend.", "status": "proposto" },
+    { "id": "state", "parent": "cloudflare", "kind": "container", "role": "database", "name": "Estado das operações", "technology": "Cloudflare D1 Free", "responsibility": "Preserva fases, confirmações e recuperação. Sem cache financeiro.", "details": "UC03 · impede repetição sem conciliar; depende de idempotência do banco.", "status": "proposto" },
+    { "id": "secrets", "parent": "cloudflare", "kind": "container", "name": "Credenciais autorizadas", "technology": "Workers Secrets", "responsibility": "Disponibiliza segredos oficiais apenas ao backend.", "status": "proposto" }
+  ],
+  "externals": [
+    { "id": "picpay", "name": "PicPay · conta pessoal", "technology": "MCP / API oficial · HTTPS", "responsibility": "Carteira, Turbinado 121%, Cofrinho do Cartão e fatura Platinum.", "details": "Issue #3: falta comprovar operações, consentimento e custo. Escopos de escrita não são prova transacional.", "status": "pendente" }
+  ],
+  "relationships": [
+    { "from": "cron", "to": "worker", "label": "Invoca a rotina", "status": "proposto" },
+    { "from": "worker", "to": "state", "label": "Registra e concilia", "technology": "Binding SQL", "status": "proposto" },
+    { "from": "worker", "to": "secrets", "label": "Lê credenciais", "technology": "Binding privado", "status": "proposto" },
+    { "from": "worker", "to": "picpay", "label": "Consulta e opera se autorizado", "technology": "HTTPS / MCP", "status": "pendente" }
+  ]
+}

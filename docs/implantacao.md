@@ -1,12 +1,12 @@
 # Implantação, validação PicPay e custos
 
-**Decisão para aprovação: automação sem interface**, em **TypeScript sobre Cloudflare Workers Free**, com **Cron Triggers, D1 Free e Workers Secrets**. Nenhuma aplicação foi implementada ou publicada.
+**Arquitetura planejada: automação sem interface**, em **TypeScript sobre Cloudflare Workers Free**, com **Cron Triggers, D1 Free e Workers Secrets**. Nenhuma aplicação foi implementada ou publicada.
 
 ![Diagrama de implantação sem interface](diagramas/diagrama-implantacao.png)
 
-[SVG vetorial](diagramas/diagrama-implantacao.svg) · [Regras e casos de uso](casos-de-uso.md) · [Projects](https://github.com/users/PHnsilva/projects/16)
+[Modelo JSON editável](diagramas/implantacao.json) · [Regras e casos de uso](casos-de-uso.md) · [Projects](https://github.com/users/PHnsilva/projects/16)
 
-## 1. Resultado da validação da API — 04/12/2026
+## 1. Resultado da validação da API — evidências de 04 e 06/12/2026
 
 **A documentação pública disponível não é suficiente para implementar e validar a automação completa. Há indícios oficiais de escrita nos cofrinhos, mas as operações efetivas da conta ainda não foram inspecionadas com autenticação.** Não concluir que o serviço só permite leitura nem que já permite o sistema inteiro.
 
@@ -46,6 +46,27 @@ Inspecionar `tools/list` pelo canal oficialmente autorizado, começando com perm
 5. Ambiente de testes ou procedimento oficial sem movimentação real.
 
 Não registrar cliente nem conceder novas permissões financeiras sem autorização específica. Sem essas respostas, **a implementação transacional fica bloqueada**, e um serviço de consulta ou lembrete não será anunciado como entrega suficiente.
+
+### Conta comum PicPay: alternativas verificadas em 06/12/2026
+
+Pedro confirmou que usa apenas a conta normal e não possui acesso de desenvolvedor contratado. A pesquisa passa a partir dessa condição, sem exigir que ele já tenha uma API.
+
+| Caminho oficial | O que foi comprovado | Limite para este sistema |
+|---|---|---|
+| [Conexão PicPay com ChatGPT](https://meajuda.picpay.com/hc/pt-br/articles/54356196742163-Como-conectar-o-PicPay-ao-ChatGPT) | O PicPay descreve conexão gratuita da própria conta, com autenticação pessoal. | Não equivale a acesso transacional autônomo por Worker. Login, senha e biometria só no fluxo oficial, feitos pelo titular. |
+| [Página oficial MCP](https://houston-campaign-cdn.picpay.com/campaigns_repository/com.picpay/houston/content_hub/index-6f3c431d.html) | Anuncia operações e gerenciamento de cofrinhos com aprovação pelo celular. | A aprovação interativa pode impedir a execução sem intervenção; catálogo público ainda não descreve os contratos necessários. |
+| [Programação nativa de aporte](https://meajuda.picpay.com/hc/pt-br/articles/21447548686227) | Valor/frequência/dia, com opção de guardar o saldo disponível quando inferior ao valor programado. | Não comprova gatilho a cada crédito nem divisão automática por capacidade entre dois cofrinhos. Um valor alto programado não resolve o excedente com garantia. |
+| [PicPay AI para guardar dinheiro](https://meajuda.picpay.com/hc/pt-br/articles/53982999156243-Como-guardar-dinheiro-e-consultar-rendimento-do-cofrinho-pelo-PicPay-AI) | Permite pedir aporte por chat e confirmar detalhes. | Não foi encontrada regra persistente de varredura integral nem autorização programática para nosso sistema. |
+| [Pagamento nativo do Cofrinho do Cartão](https://meajuda.picpay.com/hc/pt-br/articles/360049446172-Como-pagar-a-fatura-do-meu-PicPay-Card) | Para quem tem apenas Limite do Cofrinho, a ajuda informa pagamento automático após 19h do vencimento, se ainda não pago. | Pedro confirmou Limite Aprovado em 06/12: a condição de somente Limite do Cofrinho não corresponde à conta. Não usar esta regra como solução. |
+| [Limite Extra/Aprovado](https://meajuda.picpay.com/hc/pt-br/articles/50495848033171-Como-fica-o-pagamento-da-fatura-do-PicPay-Card-quando-ganho-Limite-Extra-ou-Limite-Aprovado) | Ajuda distingue pagamento manual com cofrinho de débito automático com carteira. | Resgate por inadimplência depois de dias de atraso não é solução: descumpre o dia 10 e gera encargos. |
+
+**Resultado:** existe uma rota gratuita de conexão para a conta comum e recursos nativos úteis. Ainda não foi demonstrada uma combinação que cumpra integralmente as regras sem intervenção. Não afirmar impossibilidade definitiva; também não anunciar o sistema concluído. O conector PicPay não apareceu na busca de plugins do Codex em 06/12, mas foi localizado no diretório web do ChatGPT: [PicPay oficial](https://chatgpt.com/plugins/plugin_asdk_app_69fe28c7b668819198e19fbac2783d2f). A página identifica desenvolvedor PicPay e versão 2.0.1. A sessão do navegador não está autenticada no ChatGPT; conexão e permissões não foram concedidas. Nenhuma integração de terceiro foi instalada.
+
+**Tipo de limite confirmado:** Pedro vê Limite Aprovado no app; o pagamento automático exclusivo do Limite do Cofrinho não atende à conta atual. O limite para compras não define a quantia a resgatar: usar o saldo devedor da fatura.
+
+**Próximo teste concreto:** conectar o plugin oficial encontrado, com login e revisão de permissões pelo titular, e então examinar somente as ferramentas de leitura e sua elegibilidade. A página pública não lista as operações autenticadas nem comprova suporte ao Worker. Qualquer ampliação de permissões será apresentada no fluxo oficial; nada de senha/PIN/token em chat. Se as operações necessárias não estiverem expostas, a pergunta ao suporte é se há consentimento recorrente e canal de integração para aporte, resgate e pagamento da própria fatura. Nenhuma mensagem foi enviada em nome de Pedro.
+
+O escopo e o início do desenvolvimento foram autorizados em 06/12. Isso substitui a espera de nova aprovação do escopo, mas não comprova acesso bancário nem autoriza deploy, merge, novas cobranças ou movimentações de teste. Não implementar endpoints supostos, automação de tela ou captura da sessão privada do app para contornar a lacuna.
 
 ## 2. Tecnologia e hospedagem definidas
 
@@ -110,36 +131,19 @@ Referências públicas verificadas em 04/12/2026:
 - **S2 — Pagamento do dia 10:** provar quitação, conciliação e retorno à carteira R$ 0. Parte obrigatória do escopo.
 - **S3+ — Interface futura/opcional:** tela de acompanhamento e seu acesso, somente depois das automações; registrada no Projects, sem compromisso de data.
 
-Não houve deploy, cadastro OAuth PicPay, teste autenticado ou transação nesta entrega. O PR continua para Pedro validar.
+Não houve deploy, cadastro OAuth PicPay, teste autenticado ou transação nesta entrega. O escopo foi aprovado em 06/12; o PR continua aberto para revisão dos artefatos.
 
-## 7. Ícones e reprodução
+## 7. Diagramas com Nodiagranm
 
-### Ferramenta encontrada e aplicada
+Ferramenta obrigatória: [PHnsilva/nodiagranm](https://github.com/PHnsilva/nodiagranm), instalação local C:\Users\peecs\Documents\ChatGPT\diagramas, versão 0.2.0 de desenvolvimento. README e avisos locais consultados. Alterações preexistentes da instalação foram preservadas; nenhuma mudança na ferramenta ou release foi feita.
 
-Referência: [PHnsilva/SlothEngineer — ferramenta PlantUML](https://github.com/PHnsilva/SlothEngineer/blob/main/src/modeling/plantuml.ts), disponível localmente em sofiie-agents. Foi usado o adaptador real renderDiagram com Java local e PlantUML 1.2026.9; não o cliente remoto de referência. A fonte é [diagrama-implantacao.puml](diagramas/diagrama-implantacao.puml), e o SVG estrutural resultante está em tools/documentacao/modelo-plantuml.svg.
+- [Implantação PNG](diagramas/diagrama-implantacao.png) e [JSON](diagramas/implantacao.json): hospedagem, componentes, tecnologias e integração pendente.
+- [Casos de uso PNG](diagramas/casos-de-uso.png) e [JSON](diagramas/casos-de-uso.json): UC01-UC03 e participantes; associações não representam telas ou execução manual.
 
-O PlantUML gera componentes, textos e relações. A apresentação recompõe os nós em posições legíveis e adiciona transparência, sombras e logos, preservando a topologia. Glassmorphism não é uma função nativa declarada da ferramenta. Não foi alterado o código da referência nem copiado conteúdo de trabalho VDL.
+Os modelos não têm coordenadas, imagens externas ou ajustes manuais. A CLI calcula o layout e renderiza offline, sem serviço pago. Os status distinguem proposto/pendente; nada foi implementado ou publicado. Os PNGs foram conferidos em resolução original; a implantação exige zoom no PR.
 
-### Assets oficiais
+Limitação do catálogo instalado: sem logos Cloudflare, Workers, D1, TypeScript e PicPay. Identificação por texto; símbolos de hospedagem/banco/instância são notacionais. Não há logos substitutos, retoque ou renderizador alternativo. O gerador customizado e o PlantUML anteriores foram removidos.
 
-| Identificação | Origem oficial | Asset local |
-|---|---|---|
-| Cloudflare | [Página de marca](https://www.cloudflare.com/en-gb/logo/) e CDN do fornecedor | cloudflare-official.svg |
-| Workers | [cloudflare/cloudflare-docs](https://github.com/cloudflare/cloudflare-docs/blob/production/src/icons/workers.svg) | cloudflare-workers.svg |
-| D1 | [cloudflare/cloudflare-docs](https://github.com/cloudflare/cloudflare-docs/blob/production/src/icons/d1.svg) | cloudflare-d1.svg |
-| TypeScript | [Branding oficial](https://www.typescriptlang.org/branding/) | typescript-official.svg |
-| PicPay | Ícone publicado no [catálogo oficial MCP](https://houston-campaign-cdn.picpay.com/campaigns_repository/com.picpay/houston/content_hub/docs-59f87146.html) | picpay-official.png |
+Comandos de reprodução no README; --check valida o modelo sem gerar PNG. Código da ferramenta permanece UNLICENSED, com licenças próprias de dependências/fontes. Este projeto continua privado e seus modelos não foram copiados para o repositório público da ferramenta.
 
-Arquivos preservam proporções e cores originais; Workers/D1 são os pictogramas monocromáticos oficiais da documentação. Cron e Workers Secrets são identificados por texto, sem inventar logos nem usar o ícone de outro produto. Marcas pertencem aos fornecedores e são usadas para identificação; não há alegação de parceria/endosso. Não atribuir CC0 a esses arquivos. Proveniência exata em tools/documentacao/icons/README.md.
-
-### Reprodução local
-
-Para o acabamento a partir do modelo versionado, executar npm install --prefix tools/documentacao e node tools/documentacao/implantacao.mjs. Dependência fixada: @resvg/resvg-js 2.6.2, licença MPL-2.0; usada somente para renderizar SVG/PNG localmente, sem API cobrada.
-
-Para alterar a estrutura:
-1. Editar docs/diagramas/diagrama-implantacao.puml.
-2. Na cópia local do SlothEngineer, preparar sua ferramenta PlantUML conforme instruções do próprio repositório. Java precisa estar disponível; não é dependência do Worker.
-3. Definir SLOTH_ENGINEER_PATH com o caminho dessa cópia e executar o script tools/documentacao/atualizar-modelo.mjs deste projeto com o carregador tsx da referência: node <SlothEngineer>/node_modules/tsx/dist/cli.mjs <FluxoFinanceiro>/tools/documentacao/atualizar-modelo.mjs.
-4. Executar o renderizador local. Mudanças de tamanho/layout exigem ajustar as posições da apresentação e inspecionar o PNG novamente.
-
-Validação realizada: renderização pela ferramenta local, composição SVG/PNG com assets oficiais e inspeção visual. Links internos, estrutura SVG e integridade PNG também são verificados. Não é teste da aplicação financeira, que ainda não existe.
+A instrução global C:\Users\peecs\.codex\AGENTS.md foi conferida em 06/12: já exige Nodiagranm em projetos novos e revisão dos existentes. A regra também consta do AGENTS.md deste repositório.

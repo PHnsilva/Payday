@@ -13,7 +13,7 @@
 
 Bradesco está fora: Pedro configura no próprio banco o Pix recorrente do salário para o PicPay. Não há resgate no dia 9, alvo pelo limite de compras ou reaplicação adiada ao dia 11.
 
-## Tecnologia e hospedagem selecionadas para aprovação
+## Tecnologia e hospedagem planejadas
 
 | Componente | Escolha |
 |---|---|
@@ -27,7 +27,7 @@ Bradesco está fora: Pedro configura no próprio banco o Pix recorrente do salá
 
 ![Implantação sem interface, com ícones das tecnologias](docs/diagramas/diagrama-implantacao.png)
 
-[Abrir SVG](docs/diagramas/diagrama-implantacao.svg)
+[Modelo editável](docs/diagramas/implantacao.json) · [Casos de uso em PNG](docs/diagramas/casos-de-uso.png)
 
 Não criar Static Assets, OAuth GitHub, domínio ou API pública de negócios nesta fase. O consentimento oficial PicPay, se necessário à integração, é distinto de uma tela própria do sistema.
 
@@ -40,7 +40,7 @@ Não criar Static Assets, OAuth GitHub, domínio ou API pública de negócios ne
 - Sondagem de inicialização sem credenciais: **HTTP 401**. Conta real e lista autenticada de ferramentas não foram acessadas; nenhum cliente foi registrado.
 - APIs Business/Checkout/One-Click são voltadas a lojas. O “Cofre” do Checkout é armazenamento de cartões de compradores, não os cofrinhos de investimento.
 
-A [matriz de evidências e fontes](docs/implantacao.md) explica cada requisito, a cobertura e os bloqueios. A etapa seguinte é obter acesso oficialmente autorizado e contratos/preço para as operações essenciais. Não solicitar senha/PIN/token por chat, usar API privada do app ou simular pagamento de loja como se quitasse a própria fatura.
+A [matriz de evidências e fontes](docs/implantacao.md) explica cada requisito, a cobertura e os bloqueios. A investigação de 06/12 encontrou conexão oficial gratuita para clientes comuns e funções nativas parciais; ainda falta comprovar um canal que execute todas as regras sem intervenção. Veja a avaliação atualizada no documento de implantação. Não solicitar senha/PIN/token por chat, usar API privada do app ou simular pagamento de loja como se quitasse a própria fatura.
 
 **Painel, lembrete ou execução manual não contam como entrega completa.** Sem suporte transacional suficiente, a implementação completa não deve começar.
 
@@ -58,7 +58,7 @@ Fontes e cálculo estão no [documento de implantação](docs/implantacao.md).
 | Sprint | Entrega | Condição |
 |---|---|---|
 | **S0** | Elegibilidade/API, operações oficiais, capacidade e custo zero; arquitetura local. | Bloqueio atual de acesso/contratos; apenas documentação por enquanto. |
-| **S1** | Aplicação automática e recuperação, **sem interface**. | Aceite de Pedro e prova transacional da S0. |
+| **S1** | Aplicação automática e recuperação, **sem interface**. | Desenvolvimento autorizado; depende da prova transacional da S0. |
 | **S2** | Pagamento integral no dia 10 e conciliação, **sem interface**. | Operação oficialmente suportada e saldo apto. |
 | **S3+ futura** | [#8: interface opcional de acompanhamento e acesso](https://github.com/PHnsilva/fluxo-financeiro/issues/8). | Automação aceita primeiro; não bloqueia S1/S2. |
 
@@ -66,17 +66,28 @@ Issues e dependências estão no [Projects privado](https://github.com/users/PHn
 
 Canônico: `PHnsilva/fluxo-financeiro`, privado, com cópia local em `C:\Users\peecs\Documents\ChatGPT\fluxo-financeiro`. O duplicado vazio `PHnsilva/financeiro` foi arquivado reversivelmente.
 
-**Somente documentação nesta entrega.** Pedro valida e faz o merge antes da implementação. Não houve deploy, recurso cloud, cadastro OAuth PicPay ou movimentação. Publicação e operações reais exigem autorização específica.
+**Escopo aprovado e implementação autorizada por Pedro em 06/12/2026.** A integração transacional continua pendente de canal oficial suficiente; o PR documental permanece aberto, sem merge automático. Não houve deploy, recurso cloud, cadastro OAuth PicPay ou movimentação. Publicação e operações reais exigem autorização específica.
 
-## Reproduzir o diagrama
+## Acompanhar o projeto
 
-A estrutura foi gerada com a ferramenta PlantUML local do [SlothEngineer](https://github.com/PHnsilva/SlothEngineer), a referência encontrada nos repositórios pessoais. O acabamento glassmorphism, a profundidade dos cards e os logos oficiais são uma camada vetorial local. Não há geração de ícones por IA nem redesenho das marcas.
+| Objetivo | Diagrama e aceite | Issue | Situação em 06/12/2026 |
+|---|---|---|---|
+| Escopo e arquitetura | Implantação PNG + modelos JSON; UC01-UC03 | [#1](https://github.com/PHnsilva/fluxo-financeiro/issues/1) / [PR #7](https://github.com/PHnsilva/fluxo-financeiro/pull/7) | Escopo aprovado; diagramas refeitos com Nodiagranm. |
+| Integração da conta comum | Matriz de capacidades e alternativas oficiais | [#3](https://github.com/PHnsilva/fluxo-financeiro/issues/3) | Conexão gratuita existe; operação integral autônoma ainda não comprovada. |
+| Aplicar créditos | UC01, CT01, RN01-RN04 | [#5](https://github.com/PHnsilva/fluxo-financeiro/issues/5) | Planejado; depende de capacidade e escrita oficiais. |
+| Pagar no dia 10 | UC02, CT02, RN05-RN11 | [#6](https://github.com/PHnsilva/fluxo-financeiro/issues/6) | Planejado; avaliar regra nativa pelo tipo de limite. |
+| Recuperação | UC03, CT03-CT07 | [#5](https://github.com/PHnsilva/fluxo-financeiro/issues/5) / [#6](https://github.com/PHnsilva/fluxo-financeiro/issues/6) | Parte obrigatória das duas automações. |
+| Interface | CT08 futuro | [#8](https://github.com/PHnsilva/fluxo-financeiro/issues/8) | S3+ futura, opcional. |
 
-Com Node.js e npm disponíveis:
+[PDF de implantação](docs/implantacao.pdf) · [PDF de casos de uso](docs/casos-de-uso.pdf). Fontes editáveis em Markdown e JSON no repositório. Um item só deve ser concluído com seu critério comprovado; autorização para desenvolver não é prova de integração funcionando.
+
+## Reproduzir os diagramas
+
+Ferramenta obrigatória: [Nodiagranm](https://github.com/PHnsilva/nodiagranm), instalação local em C:\Users\peecs\Documents\ChatGPT\diagramas. Versão instalada: 0.2.0 de desenvolvimento. A entrada descreve elementos e relações; a ferramenta calcula todo o layout e entrega PNG offline. Nenhum conteúdo privado foi copiado para o repositório público da ferramenta.
 
 ```powershell
-npm install --prefix tools/documentacao
-node tools/documentacao/implantacao.mjs
+node C:\Users\peecs\Documents\ChatGPT\diagramas\bin\nodiagranm.js docs/diagramas/implantacao.json -o docs/diagramas/diagrama-implantacao.png
+node C:\Users\peecs\Documents\ChatGPT\diagramas\bin\nodiagranm.js docs/diagramas/casos-de-uso.json -o docs/diagramas/casos-de-uso.png
 ```
 
-O SVG estrutural está versionado. Para regenerá-lo após editar o PlantUML, veja [procedimento, fontes e licenças](docs/implantacao.md#7-ícones-e-reprodução). Os geradores são ferramentas de documentação; não são implementação do sistema financeiro.
+O catálogo instalado ainda não oferece logos Cloudflare, Workers, D1, TypeScript ou PicPay. Por isso, eles são identificados por texto; os pictogramas de hospedagem/banco/instância representam a notação, não marcas. Não desenhar logos por fora nem usar um gerador alternativo. Versão, evidências e limitações em [implantação](docs/implantacao.md#7-diagramas-com-nodiagranm).

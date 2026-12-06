@@ -2,7 +2,11 @@
 
 **Objetivo único:** manter a Carteira PicPay zerada após os processamentos, concentrar o dinheiro no Cofrinho Turbinado de 121% do CDI até seu teto e pagar integralmente a fatura do PicPay Card Platinum no próprio dia 10.
 
-Esta versão substitui as regras anteriores de resgate no dia 9, alvo pelo limite do cartão e aporte no dia 11. É documentação para validação; nada foi automatizado.
+Esta versão substitui as regras anteriores de resgate no dia 9, alvo pelo limite do cartão e aporte no dia 11. Escopo aprovado por Pedro em 06/12/2026; nada foi automatizado.
+
+![Casos de uso gerados com Nodiagranm](diagramas/casos-de-uso.png)
+
+[Modelo editável](diagramas/casos-de-uso.json) · [PDF](casos-de-uso.pdf)
 
 ## Atores e fronteiras
 
@@ -10,6 +14,8 @@ Esta versão substitui as regras anteriores de resgate no dia 9, alvo pelo limit
 - **PicPay:** fonte e executor oficial dos saldos, capacidade de aporte, disponibilidade de resgate e pagamento.
 - **Sistema:** detecta créditos, planeja e executa somente operações oficialmente suportadas, concilia e verifica a carteira zerada.
 - **Bradesco:** externo. Pedro agenda o Pix recorrente do salário fixo para o PicPay. O projeto não consulta nem opera o banco.
+
+Em 06/12, Pedro confirmou que o app mostra **Limite Aprovado** e que os cofrinhos vinculados estão sem saldo. Isso identifica a modalidade, não o valor da fatura. Nenhum valor de limite é usado como saldo resgatável ou dívida; o pagamento usa o saldo devedor oficial da fatura.
 
 “Conta zerada” significa o saldo disponível da **carteira**, não o patrimônio total em cofrinhos. Valores bloqueados/em processamento são informados separadamente e não são tratados como livres.
 
