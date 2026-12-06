@@ -2,6 +2,16 @@
 
 **Automação pessoal sem interface:** carteira PicPay zerada após cada processamento, dinheiro primeiro no Turbinado de 121% do CDI, excedente no Cofrinho do Cartão e fatura Platinum quitada no dia 10.
 
+## Implementação em andamento — 06/12/2026
+
+- [PR #9: cliente próprio MCP/OAuth local](https://github.com/PHnsilva/fluxo-financeiro/pull/9): cadastro aceito pelo PicPay, credenciais protegidas por DPAPI, catálogo/consultas em lista permitida e configuração local com QR. Autenticação pessoal do cliente ainda pendente.
+- [PR #10: motor de aplicação e recuperação](https://github.com/PHnsilva/fluxo-financeiro/pull/10): TypeScript, diário SQL/D1 e simulação executável; testado localmente, sem escrita bancária ligada.
+- [PR #11: planejamento da fatura](https://github.com/PHnsilva/fluxo-financeiro/pull/11): calcula apenas o necessário no dia 10 e bloqueia pendência/duplicidade; executor bancário ainda pendente.
+
+Os PRs estão empilhados: #7 → #9 → #10 → #11. Não houve merge, deploy ou movimentação. O plugin ChatGPT está conectado, mas três consultas reais retornaram restrição de lista VIP. Esse resultado não determina a liberação do cliente próprio. O teste autenticado deste último depende de concluir a identificação no PicPay; não é necessário reinstalar o plugin.
+
+Para configurar o cliente: `npm.cmd ci --ignore-scripts`, `npm.cmd run picpay -- login` e abrir `http://127.0.0.1:43971/`. [Passos e limites observados](docs/conexao-local.md). Não expor esse servidor na rede nem enviar o endereço de retorno, código ou token pelo chat.
+
 [Regras e casos de uso](docs/casos-de-uso.md) · [Validação da API, tecnologias e custos](docs/implantacao.md) · [PR #7](https://github.com/PHnsilva/fluxo-financeiro/pull/7) · [Projects](https://github.com/users/PHnsilva/projects/16)
 
 ## Escopo inicial

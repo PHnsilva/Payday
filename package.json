@@ -13,6 +13,7 @@
     "picpay": "node tools/integracao/picpay.mjs"
   },
   "devDependencies": {
-    "typescript": "5.9.3"
+    "typescript": "5.9.3",
+    "qrcode": "1.5.4"
   }
 }
