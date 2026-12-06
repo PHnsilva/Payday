@@ -31,3 +31,9 @@ A CLI MCP de leitura é separada do motor; sua existência não habilita transfe
 Rastreabilidade: UC01/CT01, UC03/CT03-CT07 e issue #5. Pagamento da fatura será outra entrega, issue #6, usando a mesma coordenação por conta.
 
 ![Fluxo local](diagramas/motor-aplicacao.png)
+
+## Observação com dados reais
+
+Execute npm.cmd run observe. O adaptador de leitura consulta carteira e cofrinhos pelo cliente próprio, normaliza valores em centavos e entrega um snapshot ao planejador. Resultados ficam protegidos por DPAPI; a saída mostra apenas estado/motivo, sem valores pessoais. Não há chamada de escrita. A capacidade de aporte e o resgatável livre continuam desconhecidos: saldo de cofrinho e limite de quantidade não são usados para inferi-los. O estado de pagamento do modo observacional não está ligado a execução real e não pode habilitar escrita.
+
+O adaptador rejeita erro do banco, saldo ausente, formato ambíguo e precisão inválida. Quatro testes adicionais verificam essas condições. Este modo é distinto da simulação com banco fictício e não comprova capacidade transacional.

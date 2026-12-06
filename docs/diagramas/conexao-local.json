@@ -2,7 +2,7 @@
   "version": 1,
   "title": "Fluxo Financeiro · cliente MCP próprio",
   "environment": "Computador pessoal · implementado localmente, sem deploy",
-  "summary": "Token e consentimento conferidos. HTTP direto e duas versões retornam 17 consultas. Ajuda oficial exclui movimentações neste MCP; automação completa permanece pendente.",
+  "summary": "Consultas reais alimentam o adaptador e o planejamento observacional, sem escrita. Capacidade desconhecida interrompe a aplicação. O MCP disponível é de consulta.",
   "nodes": [
     {
       "id": "pc",
@@ -17,8 +17,8 @@
       "kind": "container",
       "name": "Cliente MCP de leitura",
       "technology": "JavaScript · HTTP / JSON-RPC",
-      "responsibility": "Autentica com PKCE, renova a sessão e consulta dados.",
-      "details": "Implementado e testado localmente. Bloqueia tools de escrita."
+      "responsibility": "Autentica, renova e fornece consultas ao modo de observação.",
+      "details": "Normaliza saldo/cofrinhos; plano sem escrita. Capacidade desconhecida interrompe aplicação."
     },
     {
       "id": "vault",

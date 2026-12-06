@@ -10,7 +10,8 @@
     "test": "node --test tests/*.test.mjs",
     "check": "tsc --noEmit",
     "simulate": "node tools/simular-aplicacao.mjs",
-    "picpay": "node tools/integracao/picpay.mjs"
+    "picpay": "node tools/integracao/picpay.mjs",
+    "observe": "node tools/observar-aplicacao.mjs"
   },
   "devDependencies": {
     "typescript": "5.9.3",
