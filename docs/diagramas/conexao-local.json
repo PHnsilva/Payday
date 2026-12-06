@@ -2,7 +2,7 @@
   "version": 1,
   "title": "Fluxo Financeiro · cliente MCP próprio",
   "environment": "Computador pessoal · implementado localmente, sem deploy",
-  "summary": "Cliente próprio cadastrado no PicPay. Autenticação do titular pendente; consultas somente após consentimento. Sem operações financeiras nesta etapa.",
+  "summary": "Cliente próprio cadastrado no PicPay. Configuração local com QR para autenticar pelo celular; retorno entre dispositivos ainda em validação. Sem operações financeiras.",
   "nodes": [{"id":"pc","name":"Windows pessoal","technology":"Node.js 24"}],
   "instances": [
     {"id":"client","parent":"pc","kind":"container","name":"Cliente MCP de leitura","technology":"JavaScript · HTTP / JSON-RPC","responsibility":"Descobre o servidor, autentica com PKCE e lista as ferramentas.","details":"Implementado e testado localmente. Bloqueia tools de escrita."},

@@ -3,8 +3,9 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
 import { createServer } from 'node:http';
-import { randomBytes, createHash, timingSafeEqual } from 'node:crypto';
+import { randomBytes, createHash } from 'node:crypto';
 import { ReadOnlyMcp } from '../../src/integracao/mcp.mjs';
+import { validateCallback } from '../../src/integracao/oauth-callback.mjs';
 
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../..');
 const config=JSON.parse(await fs.readFile(path.join(root,'config/picpay.json'),'utf8'));
@@ -71,19 +72,26 @@ try {
     const verifier=randomBytes(48).toString('base64url'); const state=randomBytes(32).toString('base64url');
     const url=new URL(auth.authorization_endpoint);
     for(const [key,value] of Object.entries({client_id:client.client_id,response_type:'code',redirect_uri:config.redirectUri,scope:config.scopes.join(' '),state,code_challenge:createHash('sha256').update(verifier).digest('base64url'),code_challenge_method:'S256',resource:config.resource}))url.searchParams.set(key,value);
+    const QRCode=(await import('qrcode')).default;
+    const qr=await QRCode.toDataURL(url.href,{width:420,margin:3,errorCorrectionLevel:'M'});
+    const escape=value=>String(value).replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;');
+    const setup=`<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Conectar Fluxo Financeiro ao PicPay</title><style>body{font:18px/1.5 system-ui;max-width:760px;margin:32px auto;padding:0 22px;color:#173c36}a{color:#075b41}img{display:block;width:320px;max-width:100%;margin:auto}li{margin:12px 0}</style><h1>Conectar o sistema ao PicPay</h1><p>Esta é a configuração do <strong>Fluxo Financeiro Local</strong>, separada do plugin do ChatGPT. Só serão solicitadas consultas de carteira e cofrinhos.</p><p><a href="${escape(url.href)}">Abrir autorização oficial neste computador</a></p><h2>Se a biometria exigir seu celular</h2><img alt="QR da autorização oficial do PicPay" src="${qr}"><ol><li>Leia este QR com a câmera do celular. Confira o domínio <strong>mcp.svc.picpay.com</strong> e o solicitante <strong>Fluxo Financeiro Local</strong>.</li><li>Autorize as consultas e conclua a identificação no banco.</li><li>Ao terminar, o celular pode não conseguir abrir o retorno <strong>127.0.0.1:43971/callback</strong>, pois ele aponta para o próprio aparelho. Nesse caso, copie o endereço completo desse retorno para a barra de endereços do navegador deste computador.</li></ol><p>Não envie o endereço de retorno, senha, PIN ou token pelo chat. O código temporário é usado somente pelo cliente local, junto ao segredo PKCE guardado em memória.</p><p>Esta alternativa por celular ainda precisa ser validada com o PicPay. Nenhum servidor foi publicado. A sessão expira após 15 minutos.</p></html>`;
     let used=false;
     const server=createServer(async(req,res)=>{
       res.setHeader('Cache-Control','no-store');res.setHeader('Content-Type','text/plain; charset=utf-8');
+      res.setHeader('Referrer-Policy','no-referrer');res.setHeader('X-Content-Type-Options','nosniff');
+      if(req.headers.host!==new URL(config.redirectUri).host){res.writeHead(400);res.end('Host inválido.');return;}
       const callback=new URL(req.url,config.redirectUri);
+      if(req.method==='GET'&&callback.pathname==='/'){
+        res.setHeader('Content-Type','text/html; charset=utf-8');res.setHeader('Content-Security-Policy',"default-src 'none'; img-src data:; style-src 'unsafe-inline'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'");res.end(setup);return;
+      }
       if(req.method!=='GET'||callback.pathname!=='/callback'){res.writeHead(404);res.end();return;}
-      const incoming=Buffer.from(callback.searchParams.get('state')||'');const expected=Buffer.from(state);
-      if(used||incoming.length!==expected.length||!timingSafeEqual(incoming,expected)){res.writeHead(400);res.end('Retorno inválido.');return;}
-      const iss=callback.searchParams.get('iss');
-      if(iss&&iss!==auth.issuer){res.writeHead(400);res.end('Emissor inválido.');return;}
+      if(used){res.writeHead(400);res.end('Retorno já utilizado.');return;}
+      let checked;
+      try{checked=validateCallback(callback.href,{redirectUri:config.redirectUri,state,issuer:auth.issuer});}catch{res.writeHead(400);res.end('Retorno inválido.');return;}
       used=true;
-      if(callback.searchParams.has('error')){res.writeHead(400);res.end('Acesso não concedido.');server.close();return;}
-      const code=callback.searchParams.get('code');
-      if(!code){res.writeHead(400);res.end('Código ausente.');server.close();return;}
+      if(checked.error){res.writeHead(400);res.end('Acesso não concedido.');server.close();return;}
+      const code=checked.code;
       try {
         const reply=await fetch(auth.token_endpoint,{method:'POST',redirect:'error',signal:AbortSignal.timeout(30000),headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({grant_type:'authorization_code',client_id:client.client_id,code,code_verifier:verifier,redirect_uri:config.redirectUri,resource:config.resource})});
         if(!reply.ok)throw new Error(`Troca do código retornou HTTP ${reply.status}.`);
@@ -98,7 +106,8 @@ try {
     const timer=setTimeout(()=>{server.close();console.log('Login expirou após 15 minutos. Execute login novamente.');},15*60*1000);timer.unref();
     server.on('close',()=>clearTimeout(timer));
     await fs.writeFile(path.join(local,'login-url.txt'),url.href,{mode:0o600});
-    console.log('Aguardando login pessoal. URL de autorização salva em work/picpay/login-url.txt. Callback apenas em 127.0.0.1:43971.');
+    await fs.writeFile(path.join(local,'login-qr.png'),Buffer.from(qr.split(',')[1],'base64'));
+    console.log('Aguardando login pessoal. Abra http://127.0.0.1:43971 para o link completo e QR para celular. Callback apenas local.');
   } else if(command==='tools'||command==='read') {
     const tokens=await load('tokens');
     if(tokens.expires_in && Date.now()>=tokens.obtained_at+tokens.expires_in*1000-30000)throw new Error('Acesso expirado; execute login novamente.');
