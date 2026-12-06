@@ -82,5 +82,9 @@ def export(name):
     SimpleDocTemplate(str(output), pagesize=A4, rightMargin=40, leftMargin=40, topMargin=38, bottomMargin=46, title=lines[0].lstrip('# '), author='Fluxo Financeiro').build(story, onFirstPage=footer, onLaterPages=footer)
     print(output.name)
 
-for document in ['implantacao', 'casos-de-uso']:
-    export(document)
+if __name__ == '__main__':
+    import sys
+    for document in sys.argv[1:] or ['implantacao', 'casos-de-uso']:
+        if document not in ['implantacao', 'casos-de-uso', 'conexao-local', 'motor-aplicacao', 'planejamento-fatura']:
+            raise SystemExit('Documento não permitido.')
+        export(document)

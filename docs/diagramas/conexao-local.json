@@ -2,15 +2,55 @@
   "version": 1,
   "title": "Fluxo Financeiro · cliente MCP próprio",
   "environment": "Computador pessoal · implementado localmente, sem deploy",
-  "summary": "Cliente próprio cadastrado no PicPay. Configuração local com QR para autenticar pelo celular; retorno entre dispositivos ainda em validação. Sem operações financeiras.",
-  "nodes": [{"id":"pc","name":"Windows pessoal","technology":"Node.js 24"}],
-  "instances": [
-    {"id":"client","parent":"pc","kind":"container","name":"Cliente MCP de leitura","technology":"JavaScript · HTTP / JSON-RPC","responsibility":"Descobre o servidor, autentica com PKCE e lista as ferramentas.","details":"Implementado e testado localmente. Bloqueia tools de escrita."},
-    {"id":"vault","parent":"pc","kind":"container","role":"database","name":"Credenciais protegidas","technology":"Windows DPAPI","responsibility":"Protege cadastro próprio, tokens e resultado das consultas.","details":"Pasta local ignorada pelo Git; não é armazenamento cloud."}
+  "summary": "Autenticação, quatro consultas reais e renovação testadas. Perfil ampliado separado aguarda consentimento para listar capacidades. Sem movimentações ou deploy.",
+  "nodes": [
+    {
+      "id": "pc",
+      "name": "Windows pessoal",
+      "technology": "Node.js 24"
+    }
   ],
-  "externals":[{"id":"picpay","name":"MCP oficial PicPay","technology":"HTTPS · OAuth","responsibility":"Cadastro aceito. Login pessoal e catálogo autenticado ainda pendentes.","status":"pendente"}],
-  "relationships":[
-    {"from":"client","to":"vault","label":"Protege e recupera configuração"},
-    {"from":"client","to":"picpay","label":"Descobre, cadastra e autentica","technology":"OAuth + MCP"}
+  "instances": [
+    {
+      "id": "client",
+      "parent": "pc",
+      "kind": "container",
+      "name": "Cliente MCP de leitura",
+      "technology": "JavaScript · HTTP / JSON-RPC",
+      "responsibility": "Autentica com PKCE, renova a sessão e consulta dados.",
+      "details": "Implementado e testado localmente. Bloqueia tools de escrita."
+    },
+    {
+      "id": "vault",
+      "parent": "pc",
+      "kind": "container",
+      "role": "database",
+      "name": "Credenciais protegidas",
+      "technology": "Windows DPAPI",
+      "responsibility": "Protege cadastro próprio, tokens e resultado das consultas.",
+      "details": "Pasta local ignorada pelo Git; não é armazenamento cloud."
+    }
+  ],
+  "externals": [
+    {
+      "id": "picpay",
+      "name": "MCP oficial PicPay",
+      "technology": "HTTPS · OAuth",
+      "responsibility": "17 ferramentas no perfil de leitura. Catálogo ampliado aguarda consentimento.",
+      "status": "pendente"
+    }
+  ],
+  "relationships": [
+    {
+      "from": "client",
+      "to": "vault",
+      "label": "Protege e recupera configuração"
+    },
+    {
+      "from": "client",
+      "to": "picpay",
+      "label": "Descobre, cadastra e autentica",
+      "technology": "OAuth + MCP"
+    }
   ]
 }
