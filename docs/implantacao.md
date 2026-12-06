@@ -1,72 +1,42 @@
 # Implantação, validação PicPay e custos
 
-**Arquitetura planejada: automação sem interface**, em **TypeScript sobre Cloudflare Workers Free**, com **Cron Triggers, D1 Free e Workers Secrets**. Nenhuma aplicação foi implementada ou publicada.
+**Arquitetura planejada: automação sem interface**, em **TypeScript sobre Cloudflare Workers Free**, com **Cron Triggers, D1 Free e Workers Secrets**. Cliente local, motor de aplicação e planejador de fatura implementados em branches de desenvolvimento; nenhum deploy. Integração transacional ainda não comprovada.
 
 ![Diagrama de implantação sem interface](diagramas/diagrama-implantacao.png)
 
 [Modelo JSON editável](diagramas/implantacao.json) · [Regras e casos de uso](casos-de-uso.md) · [Projects](https://github.com/users/PHnsilva/projects/16)
 
-## 1. Resultado da validação da API — evidências de 04 e 06/12/2026
+## 1. Resultado da validação da API — 06/12/2026
 
-**A documentação pública disponível não é suficiente para implementar e validar a automação completa. Há indícios oficiais de escrita nos cofrinhos, mas as operações efetivas da conta ainda não foram inspecionadas com autenticação.** Não concluir que o serviço só permite leitura nem que já permite o sistema inteiro.
+O cliente próprio foi cadastrado e autenticado com consentimento do titular. Consultou carteira, cofrinhos, lista de faturas e detalhe da fatura atual; a renovação automática também funcionou. O plugin ChatGPT é independente e sua restrição de lista VIP não impediu essas leituras pelo sistema.
 
-| Necessidade | Evidência oficial observada | Conclusão |
-|---|---|---|
-| Consultar carteira | MCP documenta `balance_account_get`, inclusive saldo disponível e bloqueado. | Contrato público de leitura existe; conta real não foi consultada. |
-| Identificar os cofrinhos/saldos | `piggy_list` documenta nome, saldo e identificador. | Leitura documentada. Não comprova a capacidade de novos aportes do Turbinado. |
-| Saber quando o Turbinado está cheio | O contrato público não expõe capacidade restante de aporte. `limite_atingido` indica quantidade de cofrinhos, não teto de dinheiro. | Dado essencial ainda não validado. |
-| Consultar fatura Platinum | `cards_invoices_list` e `cards_invoice_get` descrevem faturas, vencimento e data de pagamento. | Leitura documentada; provar identidade da fatura e semântica de quitação integral. |
-| Aportar/resgatar nos dois cofrinhos | Metadados OAuth oficiais anunciam `piggy_bank.write`; catálogo público consultado não descreve essas operações. | Indício positivo de escrita, sem endpoints/tools, limites, idempotência e regras comprovados. |
-| Pagar a própria fatura | Há `pix.write` nos metadados, mas não operação pública de quitação do próprio PicPay Card. | Pix genérico não comprova pagamento da fatura. Falta validar operação e resultado. |
-| Detectar cada crédito | Extrato/consulta existem no catálogo; não foi comprovado webhook de crédito da conta PF. | Consulta periódica é o desenho escolhido; frequência permitida pelo PicPay precisa de confirmação. |
-| Executar sem confirmação a cada operação | Descoberta OAuth anuncia authorization_code, refresh_token e PKCE S256. | Isso não prova consentimento para transações autônomas ou renovação permanente. |
-| Usar cliente pessoal próprio e não pagar API | Metadados anunciam endpoint de registro de cliente; não foram encontradas condições públicas suficientes de elegibilidade e preço para este uso PF. | Não foi cadastrado cliente nem confirmada gratuidade da integração. |
+O titular concedeu todos os escopos funcionais publicados relevantes ao pedido ampliado: wallet.read, piggy_bank.read, piggy_bank.write, pix.read e pix.write, além de openid. Mesmo assim, tools/list retornou **17 ferramentas declaradas de leitura**. A listagem local não filtra ferramentas mutantes. Não há autorização adicional pendente para esses escopos; repetir login não comprova operações ausentes.
 
-**Verificações efetivamente realizadas:** leitura do catálogo e dos portais oficiais; tentativa anônima de inicialização MCP retornou **HTTP 401**; leitura dos metadados públicos de recurso e autorização confirmou os escopos acima. Não foi feita chamada autenticada a saldo, cofrinhos ou faturas, registro de aplicativo, concessão de acesso ou movimentação financeira.
+| Necessidade | Evidência atual | Pendência |
+| --- | --- | --- |
+| Saldo da carteira | Consulta real aceita | Confirmar condições para aporte |
+| Cofrinhos e saldos | Consulta real aceita | Capacidade monetária do Turbinado e resgatável livre do Cartão não vieram |
+| Fatura Platinum | Lista e detalhe consultados | Total não prova dívida restante após pagamento parcial |
+| Aporte/resgate | Escopos concedidos | Nenhum contrato executável exposto no catálogo |
+| Quitar a própria fatura | Consulta de dados disponível | Pagamento e confirmação não expostos |
+| Renovação | Refresh token e renovação reais | Persistência rotativa segura na cloud ainda pendente |
+| Execução autônoma | Nenhuma movimentação foi testada | Exigência de confirmação por ação/idempotência e custos transacionais não comprovados |
 
-Metadados observados:
-- [Recurso protegido MCP](https://mcp.svc.picpay.com/.well-known/oauth-protected-resource/v2/mcp).
-- [Servidor de autorização MCP](https://mcp.svc.picpay.com/.well-known/oauth-authorization-server/v2/mcp).
-- Emissor/recurso: `https://mcp.svc.picpay.com/v2/mcp`.
-- Registro/authorize/token são divulgados pelo servidor; não foram acionados para cadastrar cliente ou obter tokens.
+**Resultado:** integração de leitura comprovada; automação financeira completa ainda sem canal transacional comprovado para esta conta/cliente. [Procedimento, evidências e limites](conexao-local.md). O motor e o planejador podem ser testados localmente sem simular que já há escrita bancária ligada.
 
-### Por que as APIs comerciais não resolvem a lacuna
+### Canais oficiais e alternativas
 
-O [portal Developers Business](https://developers-business.picpay.com/) trata de aceitar pagamentos, checkout, Pix de loja, links e emissão de boletos. O [One-Click](https://developers-business.picpay.com/wallet/one-click/guides/oauth2-flow) requer relação de e-commerce com o PicPay. O [“Cofre” do Checkout](https://developers-business.picpay.com/checkout/docs/features/vault) armazena cartões de compradores: não é um Cofrinho de investimento.
+O [MCP oficial](https://houston-campaign-cdn.picpay.com/campaigns_repository/com.picpay/houston/content_hub/index-6f3c431d.html) anuncia operações com aprovação pelo celular; o [catálogo público](https://houston-campaign-cdn.picpay.com/campaigns_repository/com.picpay/houston/content_hub/docs-59f87146.html) documenta consultas. O anúncio e os escopos não substituem os contratos ausentes no catálogo autenticado.
 
-Essas integrações não comprovam aporte/resgate dos cofrinhos PF ou pagamento da própria fatura. Também não usar endpoints privados do app, engenharia reversa, senha/PIN, automação de tela bancária ou testes com dinheiro real para preencher a documentação ausente.
+As APIs Business/Checkout tratam de recebimentos e e-commerce; não foi comprovado acesso aos cofrinhos PF. Open Finance também não comprova aporte/resgate interno dos cofrinhos para um cliente pessoal gratuito. Não usar endpoints privados do app nem automação de tela para preencher essa lacuna.
 
-### O que falta para concluir a viabilidade
+A programação nativa de aporte permite valor/dia e comportamento na falta de saldo, mas não foi comprovado gatilho por crédito e divisão por capacidade entre os dois cofrinhos. PicPay AI permite pedidos por conversa, sem prova de regra persistente e autônoma para este sistema.
 
-Inspecionar `tools/list` pelo canal oficialmente autorizado, começando com permissões de leitura, e obter do PicPay:
-1. Elegibilidade de cliente próprio para esta conta pessoal e condições de preço.
-2. Tools/contratos de aporte e resgate, incluindo Turbinado 121%, capacidade de aporte e Cofrinho do Cartão.
-3. Método para quitar a fatura Platinum no dia 10, sem antecipar resgate nem deixar reserva ociosa.
-4. Consentimento exigido para cada ação, limites de consulta, expiração/renovação e retorno de resultado/idempotência.
-5. Ambiente de testes ou procedimento oficial sem movimentação real.
+Pedro confirmou Limite Aprovado. A regra de pagamento automático exclusiva de quem tem somente Limite do Cofrinho não corresponde à conta. Limite de compras não define o resgate: a referência é a dívida real da fatura. Resgate por inadimplência após atraso não atende ao vencimento dia 10.
 
-Não registrar cliente nem conceder novas permissões financeiras sem autorização específica. Sem essas respostas, **a implementação transacional fica bloqueada**, e um serviço de consulta ou lembrete não será anunciado como entrega suficiente.
+### O que falta para concluir a integração
 
-### Conta comum PicPay: alternativas verificadas em 06/12/2026
-
-Pedro confirmou que usa apenas a conta normal e não possui acesso de desenvolvedor contratado. A pesquisa passa a partir dessa condição, sem exigir que ele já tenha uma API.
-
-| Caminho oficial | O que foi comprovado | Limite para este sistema |
-|---|---|---|
-| [Conexão PicPay com ChatGPT](https://meajuda.picpay.com/hc/pt-br/articles/54356196742163-Como-conectar-o-PicPay-ao-ChatGPT) | O PicPay descreve conexão gratuita da própria conta, com autenticação pessoal. | Não equivale a acesso transacional autônomo por Worker. Login, senha e biometria só no fluxo oficial, feitos pelo titular. |
-| [Página oficial MCP](https://houston-campaign-cdn.picpay.com/campaigns_repository/com.picpay/houston/content_hub/index-6f3c431d.html) | Anuncia operações e gerenciamento de cofrinhos com aprovação pelo celular. | A aprovação interativa pode impedir a execução sem intervenção; catálogo público ainda não descreve os contratos necessários. |
-| [Programação nativa de aporte](https://meajuda.picpay.com/hc/pt-br/articles/21447548686227) | Valor/frequência/dia, com opção de guardar o saldo disponível quando inferior ao valor programado. | Não comprova gatilho a cada crédito nem divisão automática por capacidade entre dois cofrinhos. Um valor alto programado não resolve o excedente com garantia. |
-| [PicPay AI para guardar dinheiro](https://meajuda.picpay.com/hc/pt-br/articles/53982999156243-Como-guardar-dinheiro-e-consultar-rendimento-do-cofrinho-pelo-PicPay-AI) | Permite pedir aporte por chat e confirmar detalhes. | Não foi encontrada regra persistente de varredura integral nem autorização programática para nosso sistema. |
-| [Pagamento nativo do Cofrinho do Cartão](https://meajuda.picpay.com/hc/pt-br/articles/360049446172-Como-pagar-a-fatura-do-meu-PicPay-Card) | Para quem tem apenas Limite do Cofrinho, a ajuda informa pagamento automático após 19h do vencimento, se ainda não pago. | Pedro confirmou Limite Aprovado em 06/12: a condição de somente Limite do Cofrinho não corresponde à conta. Não usar esta regra como solução. |
-| [Limite Extra/Aprovado](https://meajuda.picpay.com/hc/pt-br/articles/50495848033171-Como-fica-o-pagamento-da-fatura-do-PicPay-Card-quando-ganho-Limite-Extra-ou-Limite-Aprovado) | Ajuda distingue pagamento manual com cofrinho de débito automático com carteira. | Resgate por inadimplência depois de dias de atraso não é solução: descumpre o dia 10 e gera encargos. |
-
-**Resultado:** o [plugin oficial PicPay](https://chatgpt.com/plugins/plugin_asdk_app_69fe28c7b668819198e19fbac2783d2f), publicado por PicPay, versão 2.0.1, foi conectado por Pedro. A consulta de permissões confirmou a conexão e a opção específica **Permitir todas as ações**, já configurada; nenhuma alteração global foi necessária. Os escopos registrados são `openid`, `consumer_id`, `pix.read`, `wallet.read` e `piggy_bank.read`. Não há escopos de escrita registrados nesta conexão. Permitir ações no ChatGPT não amplia o consentimento concedido pelo banco. Ainda não foi demonstrado o sistema completo.
-
-**Tipo de limite confirmado:** Pedro vê Limite Aprovado no app; o pagamento automático exclusivo do Limite do Cofrinho não atende à conta atual. O limite para compras não define a quantia a resgatar: usar o saldo devedor da fatura.
-
-**Próximo teste concreto:** usar as ferramentas de leitura quando forem expostas neste ambiente; a conexão está confirmada, mas as tools PicPay ainda não aparecem ao agente local. Nenhuma chamada financeira autenticada foi feita. A integração transacional exige comprovar canal oficial e consentimento suficientes para aporte, resgate e quitação da própria fatura. Metadados públicos com `piggy_bank.write`/`pix.write` não comprovam que a conta os recebeu. Nenhuma mensagem ao suporte, movimentação ou coleta de senha/PIN/token foi realizada.
-
-O escopo e o início do desenvolvimento foram autorizados em 06/12. Isso substitui a espera de nova aprovação do escopo, mas não comprova acesso bancário nem autoriza deploy, merge, novas cobranças ou movimentações de teste. Não implementar endpoints supostos, automação de tela ou captura da sessão privada do app para contornar a lacuna.
+Obter contratos oficiais acessíveis ao cliente para aporte, resgate e quitação da fatura, com capacidade monetária, dívida restante, resultado/idempotência, condições de consentimento recorrente e custo zero verificável. Não assumir que outro pedido idêntico de permissões resolve a ausência de ferramentas. Mensagens ao suporte, movimentações e deploy dependem de autorização própria; nenhuma dessas ações foi realizada.
 
 ## 2. Tecnologia e hospedagem definidas
 
@@ -131,7 +101,7 @@ Referências públicas verificadas em 04/12/2026:
 - **S2 — Pagamento do dia 10:** provar quitação, conciliação e retorno à carteira R$ 0. Parte obrigatória do escopo.
 - **S3+ — Interface futura/opcional:** tela de acompanhamento e seu acesso, somente depois das automações; registrada no Projects, sem compromisso de data.
 
-Não houve deploy, cadastro OAuth PicPay, teste autenticado ou transação nesta entrega. O escopo foi aprovado em 06/12; o PR continua aberto para revisão dos artefatos.
+Houve cadastro OAuth, consentimento e testes autenticados de leitura/renovação; não houve deploy nem transação. O escopo foi aprovado em 06/12; o PR continua aberto para revisão dos artefatos.
 
 ## 7. Diagramas com Nodiagranm
 

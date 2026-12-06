@@ -7,3 +7,5 @@
 - Diferencie planejado, implementado e publicado. A integração financeira ainda carece de operações oficiais comprovadas. Não invente endpoints nem automatize a tela bancária; não registre cliente ou amplie permissões sem autorização específica.
 - A conta é pessoal comum. Não exigir conta de desenvolvedor preexistente como requisito presumido; investigue os recursos oficiais gratuitos disponíveis. Nunca solicite senha, PIN ou token no chat/repositório.
 - Diagramas em PNG com JSON editável; documentos longos em PDF e Markdown editável. Nenhum dado deste projeto deve virar exemplo no repositório público Nodiagranm.
+
+- Consentimento PicPay: reunir em um único pedido todos os escopos necessários ao escopo aprovado; reutilizar o consentimento já concedido. Para celular, fornecer link completo em bloco de texto copiável e deixar a autorização ocorrer no mesmo navegador do titular. Não abrir o fluxo antes no navegador do agente. Isso não autoriza transações nem acessos alheios ao projeto.
