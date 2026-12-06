@@ -2,7 +2,7 @@
   "version": 1,
   "title": "Fluxo Financeiro · cliente MCP próprio",
   "environment": "Computador pessoal · implementado localmente, sem deploy",
-  "summary": "Autenticação ampliada e renovação concluídas. O banco concedeu os escopos pedidos, mas expõe 17 consultas e nenhum contrato transacional. Sem movimentações ou deploy.",
+  "summary": "Token e consentimento conferidos. HTTP direto e duas versões retornam 17 consultas. Ajuda oficial exclui movimentações neste MCP; automação completa permanece pendente.",
   "nodes": [
     {
       "id": "pc",
@@ -36,8 +36,8 @@
       "id": "picpay",
       "name": "MCP oficial PicPay",
       "technology": "HTTPS · OAuth",
-      "responsibility": "Consentimento ampliado concluído. Catálogo retorna 17 consultas; movimentações não expostas.",
-      "status": "pendente"
+      "responsibility": "Consultas reais disponíveis. Movimentações não expostas neste MCP, conforme testes e ajuda oficial.",
+      "status": "publicado"
     }
   ],
   "relationships": [

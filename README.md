@@ -4,11 +4,13 @@
 
 ## Implementação em andamento — 06/12/2026
 
-- [PR #9: cliente próprio MCP/OAuth local](https://github.com/PHnsilva/fluxo-financeiro/pull/9): autenticação concluída, quatro consultas reais e renovação automática testadas. Credenciais protegidas por DPAPI; escrita bloqueada. Consentimento ampliado concluído; o servidor continua expondo apenas consultas (17 ferramentas).
+- [PR #9: cliente próprio MCP/OAuth local](https://github.com/PHnsilva/fluxo-financeiro/pull/9): autenticação concluída, quatro consultas reais e renovação automática testadas. Credenciais protegidas por DPAPI; escrita bloqueada. Consentimento e token conferidos; HTTP direto confirma 17 consultas. A ajuda oficial exclui movimentações neste MCP.
 - [PR #10: motor de aplicação e recuperação](https://github.com/PHnsilva/fluxo-financeiro/pull/10): TypeScript, diário SQL/D1 e simulação executável; testado localmente, sem escrita bancária ligada.
 - [PR #11: planejamento da fatura](https://github.com/PHnsilva/fluxo-financeiro/pull/11): calcula apenas o necessário no dia 10 e bloqueia pendência/duplicidade; executor bancário ainda pendente.
 
 Os PRs estão empilhados: #7 → #9 → #10 → #11. Não houve merge, deploy ou movimentação. O plugin ChatGPT está conectado, mas três consultas reais retornaram restrição de lista VIP. O cliente próprio autorizado conseguiu consultar os dados e renovar a sessão. Não é necessário reinstalar o plugin.
+
+**Ainda falta implementar:** adaptadores transacionais reais, executor/conciliação da fatura e Worker agendado com credenciais cloud. O motor e o planejador estão testados com banco simulado; não há automação bancária em produção. [Estado detalhado](docs/implantacao.md).
 
 Para configurar o cliente: `npm.cmd ci --ignore-scripts`, `npm.cmd run picpay -- login` e abrir `http://127.0.0.1:43971/`. [Passos e limites observados](docs/conexao-local.md). Não expor esse servidor na rede nem enviar o endereço de retorno, código ou token pelo chat.
 
