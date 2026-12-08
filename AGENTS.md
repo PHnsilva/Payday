@@ -1,4 +1,4 @@
-# Fluxo Financeiro
+# Payday
 
 - Consulte README.md, docs/casos-de-uso.md, docs/implantacao.md e as issues antes de alterar o projeto. Escopo aprovado e desenvolvimento autorizado em 06/12/2026; isso não autoriza merge, deploy, cobrança ou transação real.
 - Uma branch e um PR focado por issue. Preserve o repositório privado e mudanças existentes.

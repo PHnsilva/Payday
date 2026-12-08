@@ -38,7 +38,7 @@ def footer(canvas, doc):
     canvas.saveState()
     canvas.setFont('DocArial', 8)
     canvas.setFillColor(colors.HexColor('#587084'))
-    canvas.drawString(40, 25, 'Fluxo Financeiro | documentação de 06/12/2026 | implementação e integração pendentes')
+    canvas.drawString(40, 25, 'Payday | documentação de 06/12/2026 | implementação e integração pendentes')
     canvas.drawRightString(A4[0] - 40, 25, str(doc.page))
     canvas.restoreState()
 
@@ -79,7 +79,7 @@ def export(name):
             story.append(Paragraph(inline(line), styles['BodyText']))
         i += 1
     output = source.with_suffix('.pdf')
-    SimpleDocTemplate(str(output), pagesize=A4, rightMargin=40, leftMargin=40, topMargin=38, bottomMargin=46, title=lines[0].lstrip('# '), author='Fluxo Financeiro').build(story, onFirstPage=footer, onLaterPages=footer)
+    SimpleDocTemplate(str(output), pagesize=A4, rightMargin=40, leftMargin=40, topMargin=38, bottomMargin=46, title=lines[0].lstrip('# '), author='Payday').build(story, onFirstPage=footer, onLaterPages=footer)
     print(output.name)
 
 for document in ['implantacao', 'casos-de-uso']:
