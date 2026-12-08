@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "title": "Fluxo Financeiro · cliente MCP próprio",
+  "title": "Payday · cliente MCP próprio",
   "environment": "Computador pessoal · implementado localmente, sem deploy",
   "summary": "Consultas reais alimentam o adaptador e o planejamento observacional, sem escrita. Capacidade desconhecida interrompe a aplicação. O MCP disponível é de consulta.",
   "nodes": [
