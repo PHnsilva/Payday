@@ -1,12 +1,12 @@
-# Fluxo Financeiro
+# Payday
 
 **Automação pessoal sem interface:** carteira PicPay zerada após cada processamento, dinheiro primeiro no Turbinado de 121% do CDI, excedente no Cofrinho do Cartão e fatura Platinum quitada no dia 10.
 
 ## Implementação em andamento — 06/12/2026
 
-- [PR #9: cliente próprio MCP/OAuth local](https://github.com/PHnsilva/fluxo-financeiro/pull/9): autenticação concluída, quatro consultas reais e renovação automática testadas. Credenciais protegidas por DPAPI; escrita bloqueada. Consentimento e token conferidos; HTTP direto confirma 17 consultas. A ajuda oficial exclui movimentações neste MCP.
-- [PR #10: motor de aplicação e recuperação](https://github.com/PHnsilva/fluxo-financeiro/pull/10): TypeScript, diário SQL/D1 e simulação executável; testado localmente, sem escrita bancária ligada.
-- [PR #11: planejamento da fatura](https://github.com/PHnsilva/fluxo-financeiro/pull/11): calcula apenas o necessário no dia 10 e bloqueia pendência/duplicidade; executor bancário ainda pendente.
+- [PR #9: cliente próprio MCP/OAuth local](https://github.com/PHnsilva/payday/pull/9): autenticação concluída, quatro consultas reais e renovação automática testadas. Credenciais protegidas por DPAPI; escrita bloqueada. Consentimento e token conferidos; HTTP direto confirma 17 consultas. A ajuda oficial exclui movimentações neste MCP.
+- [PR #10: motor de aplicação e recuperação](https://github.com/PHnsilva/payday/pull/10): TypeScript, diário SQL/D1 e simulação executável; testado localmente, sem escrita bancária ligada.
+- [PR #11: planejamento da fatura](https://github.com/PHnsilva/payday/pull/11): calcula apenas o necessário no dia 10 e bloqueia pendência/duplicidade; executor bancário ainda pendente.
 
 Os PRs estão empilhados: #7 → #9 → #10 → #11. Não houve merge, deploy ou movimentação. O plugin ChatGPT está conectado, mas três consultas reais retornaram restrição de lista VIP. O cliente próprio autorizado conseguiu consultar os dados e renovar a sessão. Não é necessário reinstalar o plugin.
 
@@ -14,7 +14,7 @@ Os PRs estão empilhados: #7 → #9 → #10 → #11. Não houve merge, deploy ou
 
 Para configurar o cliente: `npm.cmd ci --ignore-scripts`, `npm.cmd run picpay -- login` e abrir `http://127.0.0.1:43971/`. [Passos e limites observados](docs/conexao-local.md). Não expor esse servidor na rede nem enviar o endereço de retorno, código ou token pelo chat.
 
-[Regras e casos de uso](docs/casos-de-uso.md) · [Validação da API, tecnologias e custos](docs/implantacao.md) · [PR #7](https://github.com/PHnsilva/fluxo-financeiro/pull/7) · [Projects](https://github.com/users/PHnsilva/projects/16)
+[Regras e casos de uso](docs/casos-de-uso.md) · [Validação da API, tecnologias e custos](docs/implantacao.md) · [PR #7](https://github.com/PHnsilva/payday/pull/7) · [Projects](https://github.com/users/PHnsilva/projects/16)
 
 ## Escopo inicial
 
@@ -72,11 +72,11 @@ Fontes e cálculo estão no [documento de implantação](docs/implantacao.md).
 | **S0** | Elegibilidade/API, operações oficiais, capacidade e custo zero; arquitetura local. | Bloqueio atual de acesso/contratos; apenas documentação por enquanto. |
 | **S1** | Aplicação automática e recuperação, **sem interface**. | Desenvolvimento autorizado; depende da prova transacional da S0. |
 | **S2** | Pagamento integral no dia 10 e conciliação, **sem interface**. | Operação oficialmente suportada e saldo apto. |
-| **S3+ futura** | [#8: interface opcional de acompanhamento e acesso](https://github.com/PHnsilva/fluxo-financeiro/issues/8). | Automação aceita primeiro; não bloqueia S1/S2. |
+| **S3+ futura** | [#8: interface opcional de acompanhamento e acesso](https://github.com/PHnsilva/payday/issues/8). | Automação aceita primeiro; não bloqueia S1/S2. |
 
 Issues e dependências estão no [Projects privado](https://github.com/users/PHnsilva/projects/16). Sem datas presumidas.
 
-Canônico: `PHnsilva/fluxo-financeiro`, privado, com cópia local em `C:\Users\peecs\Documents\ChatGPT\fluxo-financeiro`. O duplicado vazio `PHnsilva/financeiro` foi arquivado reversivelmente.
+Canônico: `PHnsilva/payday`, privado, com cópia local em `C:\Users\peecs\Documents\ChatGPT\payday`. O duplicado vazio `PHnsilva/financeiro` foi arquivado reversivelmente.
 
 **Escopo aprovado e implementação autorizada por Pedro em 06/12/2026.** A integração transacional continua pendente de canal oficial suficiente; o PR documental permanece aberto, sem merge automático. Não houve deploy, recurso cloud, cadastro OAuth PicPay ou movimentação. Publicação e operações reais exigem autorização específica.
 
@@ -84,12 +84,12 @@ Canônico: `PHnsilva/fluxo-financeiro`, privado, com cópia local em `C:\Users\p
 
 | Objetivo | Diagrama e aceite | Issue | Situação em 06/12/2026 |
 |---|---|---|---|
-| Escopo e arquitetura | Implantação PNG + modelos JSON; UC01-UC03 | [#1](https://github.com/PHnsilva/fluxo-financeiro/issues/1) / [PR #7](https://github.com/PHnsilva/fluxo-financeiro/pull/7) | Escopo aprovado; diagramas refeitos com Nodiagranm. |
-| Integração da conta comum | Matriz de capacidades e alternativas oficiais | [#3](https://github.com/PHnsilva/fluxo-financeiro/issues/3) | Conexão gratuita existe; operação integral autônoma ainda não comprovada. |
-| Aplicar créditos | UC01, CT01, RN01-RN04 | [#5](https://github.com/PHnsilva/fluxo-financeiro/issues/5) | Planejado; depende de capacidade e escrita oficiais. |
-| Pagar no dia 10 | UC02, CT02, RN05-RN11 | [#6](https://github.com/PHnsilva/fluxo-financeiro/issues/6) | Planejado; avaliar regra nativa pelo tipo de limite. |
-| Recuperação | UC03, CT03-CT07 | [#5](https://github.com/PHnsilva/fluxo-financeiro/issues/5) / [#6](https://github.com/PHnsilva/fluxo-financeiro/issues/6) | Parte obrigatória das duas automações. |
-| Interface | CT08 futuro | [#8](https://github.com/PHnsilva/fluxo-financeiro/issues/8) | S3+ futura, opcional. |
+| Escopo e arquitetura | Implantação PNG + modelos JSON; UC01-UC03 | [#1](https://github.com/PHnsilva/payday/issues/1) / [PR #7](https://github.com/PHnsilva/payday/pull/7) | Escopo aprovado; diagramas refeitos com Nodiagranm. |
+| Integração da conta comum | Matriz de capacidades e alternativas oficiais | [#3](https://github.com/PHnsilva/payday/issues/3) | Conexão gratuita existe; operação integral autônoma ainda não comprovada. |
+| Aplicar créditos | UC01, CT01, RN01-RN04 | [#5](https://github.com/PHnsilva/payday/issues/5) | Planejado; depende de capacidade e escrita oficiais. |
+| Pagar no dia 10 | UC02, CT02, RN05-RN11 | [#6](https://github.com/PHnsilva/payday/issues/6) | Planejado; avaliar regra nativa pelo tipo de limite. |
+| Recuperação | UC03, CT03-CT07 | [#5](https://github.com/PHnsilva/payday/issues/5) / [#6](https://github.com/PHnsilva/payday/issues/6) | Parte obrigatória das duas automações. |
+| Interface | CT08 futuro | [#8](https://github.com/PHnsilva/payday/issues/8) | S3+ futura, opcional. |
 
 [PDF de implantação](docs/implantacao.pdf) · [PDF de casos de uso](docs/casos-de-uso.pdf). Fontes editáveis em Markdown e JSON no repositório. Um item só deve ser concluído com seu critério comprovado; autorização para desenvolver não é prova de integração funcionando.
 

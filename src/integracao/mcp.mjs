@@ -57,7 +57,7 @@ export class ReadOnlyMcp {
     return message.result;
   }
   async initialize() {
-    const result = await this.rpc('initialize', {protocolVersion:this.config.protocolVersion, capabilities:{}, clientInfo:{name:'Fluxo Financeiro Local',version:'0.1.0'}});
+    const result = await this.rpc('initialize', {protocolVersion:this.config.protocolVersion, capabilities:{}, clientInfo:{name:'Payday Local',version:'0.1.0'}});
     if (!['2025-03-26','2025-06-18','2025-11-25'].includes(result.protocolVersion)) throw new Error('Versão MCP negociada ainda não suportada.');
     this.config = {...this.config,protocolVersion:result.protocolVersion};
     await this.rpc('notifications/initialized',{},true);
