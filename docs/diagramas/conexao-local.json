@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "title": "Fluxo Financeiro · cliente MCP próprio",
+  "title": "Payday · cliente MCP próprio",
   "environment": "Computador pessoal · implementado localmente, sem deploy",
   "summary": "Token e consentimento conferidos. HTTP direto e duas versões retornam 17 consultas. Ajuda oficial exclui movimentações neste MCP; automação completa permanece pendente.",
   "nodes": [

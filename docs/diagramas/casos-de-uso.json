@@ -1,7 +1,7 @@
 {
   "version": 1,
   "diagram": "usecase",
-  "title": "Fluxo Financeiro · objetivos do escopo aprovado",
+  "title": "Payday · objetivos do escopo aprovado",
   "system": "Automação PicPay · planejada e sem interface",
   "summary": "Pedro é o beneficiário; PicPay executa as operações oficiais. Associações representam participação, não telas, gatilhos manuais ou integração já implementada.",
   "actors": [
