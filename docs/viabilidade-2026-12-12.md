@@ -78,4 +78,3 @@ Entrega consolidada no PR #11, comparada diretamente à main, incluindo document
 - [Turbinado](https://meajuda.picpay.com/hc/pt-br/articles/41495804881299-O-que-%C3%A9-o-Cofrinho-Turbinado-do-PicPay): condições públicas, sujeitas à oferta da conta.
 
 Evidência técnica sanitizada: docs/evidencias/picpay-mcp-2026-12-12.json. Os dados de saldo, faturas, identificadores e credenciais não estão neste relatório.
-
