@@ -40,13 +40,33 @@ O Cofrinho Dia a Dia permite pagamentos agendados/repetidos no app. É outro pro
 
 A ajuda pública do Turbinado descreve teto de novos depósitos e condições de elegibilidade. Isso não substitui a capacidade disponível da oferta existente de Pedro nem autoriza contratar assinatura. Nenhum plano será contratado para viabilizar o projeto.
 
-## Proposta de escopo mínimo
-História: como titular da conta, quero que o Payday consulte meus saldos e minha fatura e indique o que precisa da minha ação, para manter o dinheiro aplicado e quitar a fatura no dia 10 com o menor trabalho manual possível.
+## Refinamento após explicação do titular
+Pedro separou salário fixo, pagamento do dia 10 e outras entradas. O Pix Bradesco -> PicPay será configurado por ele e segue fora da integração. Aceita que a sobra após o pagamento fique temporariamente na carteira e volte ao cofrinho em outro dia. Isso flexibiliza a regra anterior de reaplicação imediata; não implica manter uma reserva permanente na carteira.
 
-1. Ao executar a rotina, consultar carteira e cofrinhos, registrar horário e indicar necessidade de aplicação se houver saldo. Pedro aplica no Turbinado até o limite mostrado pelo app e envia somente o excedente ao Cartão.
-2. No dia 10, consultar a fatura correta e indicar conferência/pagamento. Pedro confirma dívida restante no app, escolhe método permitido e paga integralmente. Retirar somente o necessário e nunca antecipar para o dia 9.
-3. Após ação humana, consultar novamente. Declarar carteira zerada só com leitura válida de saldo zero; declarar fatura quitada só com evidência conclusiva. Sobra disponível volta aos destinos na prioridade original.
-4. Falha de consulta, valor ambíguo, dívida não conclusiva, indisponibilidade ou saldo remanescente ficam como pendência. Não usar limite de compras como dívida ou saldo resgatável.
+### Salário fixo
+Usar programação nativa de aporte com valor/frequência/dia, se disponível no Turbinado da conta. É aporte interno, não um Pix recorrente entre carteira e cofrinho. Programar para depois da disponibilidade do crédito; as fontes não garantem ordem entre dois agendamentos do mesmo dia. A programação não verifica automaticamente o teto e troca de destino sem recurso comprovado. Cofrinho cheio ou falha deve virar pendência; não criar dois aportes concorrentes que disputem o mesmo saldo.
+
+### Dia 10 e valor de referência
+O exemplo de R$ 1.500 é uma reserva sugerida para simplificar a operação, não uma informação confirmada da conta nem uma garantia de teto da fatura. O contrato publicado contém versão vigente de 23/10 a 13/12/2026 e versão futura a partir de 14/12; a versão vigente contempla avaliação emergencial acima do limite disponível e encargos. Sempre conferir dívida oficial antes de declarar cobertura suficiente. Não pagar R$ 1.500 quando o devido for menor: retirar para a carteira e pagar a dívida exata são operações diferentes.
+
+Não foi encontrado resgate mensal recorrente de cofrinho documentado nas fontes consultadas. O processamento agendado de resgates feitos entre 0h e 3h não comprova recorrência mensal. Nem um valor fixo remove esse bloqueio do MCP. Resgate depende também de recursos líquidos, especialmente se o dinheiro estiver vinculado ao cartão.
+
+Redução manual comprovável por partes: programação de aporte do salário, conferência/resgate no dia 10 pelo titular e pagamento no app ou débito automático previamente válido. O débito requer saldo e condições/horário confirmados; um resgate tardio não comprova pagamento no vencimento. A sobra pode aguardar outro dia, conforme aceito por Pedro. Para devolução programada, a opção nativa de guardar qualquer saldo disponível quando insuficiente permite recolher até o valor programado: não significa varrer saldo ilimitado. Exemplo condicional: programar R$ 1.500 e haver R$ 400 recolhe R$ 400; saldo maior pode deixar excedente. Não reaplicar automaticamente valores de uma fatura ainda não liquidada.
+
+### Outras entradas e menos toques no app
+Payday consegue consultar saldo e extrato para detectar créditos e valores. A rotina deve distinguir crédito de terceiros, resgate próprio e dinheiro destinado a pagamento, com chave do lançamento e conciliação; aumento de saldo sozinho não identifica sua origem. O monitor recorrente e essa classificação ainda precisam de implementação. O MCP não permite efetuar o aporte identificado.
+
+A ajuda oficial do PicPay AI afirma que o assistente do banco permite depositar/resgatar cofrinhos e consultar/pagar fatura. Pode reduzir navegação por comandos no app, sujeitos à disponibilidade, confirmação e método oferecido na conta. Isso não comprova agendamento permanente, sequência composta em um único comando ou API para o Payday. Próxima validação útil: verificar essas capacidades no assistente nativo sem confirmar movimentações nesta investigação.
+
+Cofrinho Dia a Dia permite Pix/boletos com seu próprio saldo e pagamentos agendados. Rende 100% do CDI segundo a ajuda; não foi comprovado que pague a própria fatura Platinum automaticamente. É alternativa para uma reserva operacional se Pedro aceitar outro destino/rendimento, não substituição automática do Turbinado.
+
+### Escopo recomendado para validação
+Automatizar aporte fixo nativo quando disponível; Payday acompanhar entradas extraordinárias, saldo remanescente e fatura; minimizar a ação mensal de conferência/resgate/pagamento usando os recursos nativos. Deixar reaplicação de sobra para outra ocasião após quitação. Não prometer conta sempre zerada nem pagamento autônomo enquanto faltar resgate recorrente oficial. Um modo totalmente automático exigiria recurso nativo adicional confirmado ou API transacional do banco.
+
+Fontes adicionais: [PicPay AI e suas operações](https://meajuda.picpay.com/hc/pt-br/articles/53982388314643-Para-que-posso-usar-o-PicPay-AI), [guardar pelo AI](https://meajuda.picpay.com/hc/pt-br/articles/53982999156243-Como-guardar-dinheiro-e-consultar-rendimento-do-cofrinho-pelo-PicPay-AI), [saldo insuficiente na programação](https://meajuda.picpay.com/hc/pt-br/articles/21447571822099-O-que-acontece-se-n%C3%A3o-houver-saldo-no-dia-programado-para-guardar-no-Cofrinho-PicPay), [resgate comum/Turbinado](https://meajuda.picpay.com/hc/pt-br/articles/11994249627027-Como-resgatar-o-dinheiro-de-um-Cofrinho-PicPay), [Cofrinho Dia a Dia e rendimento](https://meajuda.picpay.com/hc/pt-br/articles/53747637819539-Como-funciona-o-Cofrinho-Dia-a-Dia-no-PicPay) e [contrato do cartão, versão vigente nas páginas 14-26](https://comunica.picpay.com/content/dam/20261201_contrato_de_cartao_de_credito_picpay.pdf).
+
+## Critérios da proposta
+Acompanhar saldos e fatura, indicar a ação humana necessária e verificar o resultado depois dela. Fatura ambígua ou pagamento sem confirmação ficam pendentes; carteira zerada exige leitura válida de saldo zero.
 
 A prioridade Turbinado -> Cartão e a regra de saída apenas para a fatura do dia 10 continuam sendo os objetivos. No modo misto, carteira zerada depende do prazo da ação humana; essa limitação exige aceite de Pedro e não deve ser apresentada como a garantia automática original.
 
@@ -67,6 +87,8 @@ Entrega consolidada no PR #11, comparada diretamente à main, incluindo document
 ![Implantação e responsabilidades no modo misto](diagramas/operacao-mista.png)
 [Modelo editável](diagramas/operacao-mista.json). Componentes propostos estão identificados; não há serviço cloud publicado.
 
+Evidência técnica sanitizada: docs/evidencias/picpay-mcp-2026-12-12.json. Os dados de saldo, faturas, identificadores e credenciais não estão neste relatório.
+
 ## Fontes oficiais verificadas
 - [Catálogo público MCP](https://houston-campaign-cdn.picpay.com/campaigns_repository/com.picpay/houston/content_hub/docs-59f87146.html): referência de consultas; sem contratos de movimentação para este fluxo.
 - [Metadados OAuth](https://mcp.svc.picpay.com/.well-known/oauth-authorization-server/v2/mcp): escopos anunciados e renovação.
@@ -76,5 +98,3 @@ Entrega consolidada no PR #11, comparada diretamente à main, incluindo document
 - [Ativar débito automático](https://meajuda.picpay.com/hc/pt-br/articles/4412670627347-Como-ativar-ou-desativar-o-d%C3%A9bito-autom%C3%A1tico-do-PicPay-Card): vigência na próxima fatura se já fechada.
 - [Cofrinho Dia a Dia](https://meajuda.picpay.com/hc/pt-br/articles/53747768814227-Como-agendar-ou-repetir-um-pagamento-com-o-Cofrinho-Dia-a-Dia): programação nativa de pagamentos, outro produto.
 - [Turbinado](https://meajuda.picpay.com/hc/pt-br/articles/41495804881299-O-que-%C3%A9-o-Cofrinho-Turbinado-do-PicPay): condições públicas, sujeitas à oferta da conta.
-
-Evidência técnica sanitizada: docs/evidencias/picpay-mcp-2026-12-12.json. Os dados de saldo, faturas, identificadores e credenciais não estão neste relatório.
