@@ -4,6 +4,10 @@
 
 ## Situação em 12/12/2026
 
+**Extrato da conta também testado com sucesso.** O cliente consulta saldos, cofrinhos, faturas e movimentações recentes. Novo escopo candidato: [Payday como fornecedor de dados para o Slothmind](docs/dados-financeiros.md), sem outra interface. A API HTTP/integração ainda não existe; o consumidor correto precisa ser confirmado. [Diagrama da proposta](docs/diagramas/dados-financeiros.png). O teto de R$ 20 mil do Turbinado foi informado por Pedro como condição da própria oferta, sem comprovação de capacidade via API. Separar dinheiro no Cofrinho do Cartão não comprova pagamento automático quando há Limite Aprovado.
+
+Consultar extrato local: `npm.cmd run picpay -- read statements_list --capabilities`. Resultado protegido por DPAPI; consulta padrão recente, não histórico completo. Aporte, resgate e pagamento continuam sem operação exposta pelo servidor.
+
 Pedro aceita sobra temporária na carteira após quitar a fatura. Salário fixo, outras entradas e pagamento mensal foram separados no [refinamento do escopo](docs/viabilidade-2026-12-12.md#refinamento-após-explicação-do-titular): aporte nativo programado a validar na conta, monitoramento pelo Payday e operações assistidas pelo app/PicPay AI. A prioridade é quitar a dívida exata no dia 10, de preferência diretamente do Turbinado. Se houver passagem pela carteira, calcular somente o necessário; não adotar retirada fixa de R$ 1.500. Pagamento direto do Turbinado e execução recorrente não foram comprovados.
 
 **Leitura funciona; movimentações não são expostas pelo MCP oficial.** A autorização existente foi reutilizada, quatro consultas reais funcionaram e o catálogo continua com 17 consultas em duas versões MCP. TypeScript e 41 testes passaram.

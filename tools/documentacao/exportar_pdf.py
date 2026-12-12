@@ -86,6 +86,6 @@ def export(name):
 if __name__ == '__main__':
     import sys
     for document in sys.argv[1:] or ['implantacao', 'casos-de-uso']:
-        if document not in ['implantacao', 'casos-de-uso', 'conexao-local', 'motor-aplicacao', 'planejamento-fatura', 'viabilidade-2026-12-12']:
+        if document not in ['implantacao', 'casos-de-uso', 'conexao-local', 'motor-aplicacao', 'planejamento-fatura', 'viabilidade-2026-12-12', 'dados-financeiros']:
             raise SystemExit('Documento não permitido.')
         export(document)

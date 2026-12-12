@@ -1,0 +1,26 @@
+{
+  "checkedAt": "2026-12-12T22:55:39.866Z",
+  "tool": "statements_list",
+  "isError": false,
+  "hasStructuredData": true,
+  "topLevelFields": [
+    "dias",
+    "periodo"
+  ],
+  "daysIsArray": true,
+  "hasTransactions": true,
+  "transactionFields": [
+    "transaction_id",
+    "data_hora",
+    "descricao",
+    "contraparte",
+    "tipo",
+    "fluxo",
+    "status",
+    "forma_pagamento",
+    "total_amount"
+  ],
+  "defaultQuery": true,
+  "writesExecuted": false,
+  "financialValuesPublished": false
+}

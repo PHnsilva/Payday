@@ -1,0 +1,84 @@
+{
+  "version": 1,
+  "title": "Payday · fornecedor de dados para gestão",
+  "environment": "Windows pessoal · consultas testadas, sem API publicada",
+  "summary": "Extrato, saldos e faturas consultados no PicPay. API para Slothmind é proposta; não executa movimentações nem garante pagamento automático.",
+  "nodes": [
+    {
+      "id": "pc",
+      "name": "Computador pessoal",
+      "technology": "Node.js 24"
+    }
+  ],
+  "instances": [
+    {
+      "id": "client",
+      "parent": "pc",
+      "kind": "container",
+      "name": "Cliente de consultas",
+      "technology": "TypeScript / JavaScript · MCP",
+      "responsibility": "Consulta saldo, cofrinhos, faturas e extrato da conta.",
+      "details": "Implementado; leituras reais testadas."
+    },
+    {
+      "id": "vault",
+      "parent": "pc",
+      "kind": "container",
+      "role": "database",
+      "name": "Sessão e dados protegidos",
+      "technology": "Windows DPAPI",
+      "responsibility": "Protege credenciais e respostas no Windows.",
+      "details": "Implementado; dados financeiros fora do Git."
+    },
+    {
+      "id": "api",
+      "parent": "pc",
+      "kind": "container",
+      "name": "API de dados financeiros",
+      "technology": "Contrato HTTP a implementar",
+      "responsibility": "Normalizará dados e autenticará o consumidor.",
+      "details": "Proposta; local de execução definitivo pendente.",
+      "status": "proposto"
+    }
+  ],
+  "externals": [
+    {
+      "id": "bank",
+      "name": "MCP oficial PicPay",
+      "technology": "HTTPS / OAuth",
+      "responsibility": "Oferece consultas; não expõe aporte, resgate ou pagamento.",
+      "status": "publicado"
+    },
+    {
+      "id": "consumer",
+      "name": "Slothmind · nome informado",
+      "responsibility": "Sistema de gestão que consumirá os dados.",
+      "details": "Repositório e contrato de integração a confirmar.",
+      "status": "proposto"
+    }
+  ],
+  "relationships": [
+    {
+      "from": "client",
+      "to": "bank",
+      "label": "Consulta com consentimento existente"
+    },
+    {
+      "from": "client",
+      "to": "vault",
+      "label": "Protege sessão e resultados"
+    },
+    {
+      "from": "api",
+      "to": "client",
+      "label": "Consultará e normalizará dados",
+      "status": "proposto"
+    },
+    {
+      "from": "consumer",
+      "to": "api",
+      "label": "Consumirá dados com autenticação",
+      "status": "proposto"
+    }
+  ]
+}

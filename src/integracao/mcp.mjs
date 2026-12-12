@@ -1,4 +1,4 @@
-export const READ_TOOLS = new Set(['balance_account_get', 'piggy_list', 'cards_invoices_list', 'cards_invoice_get']);
+export const READ_TOOLS = new Set(['balance_account_get', 'piggy_list', 'cards_invoices_list', 'cards_invoice_get', 'statements_list']);
 
 export class McpError extends Error {
   constructor(message, status, retryAfter) {
