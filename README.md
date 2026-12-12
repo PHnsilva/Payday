@@ -4,7 +4,7 @@
 
 ## Situação em 12/12/2026
 
-Pedro aceita sobra temporária na carteira após quitar a fatura. Salário fixo, outras entradas e pagamento mensal foram separados no [refinamento do escopo](docs/viabilidade-2026-12-12.md#refinamento-após-explicação-do-titular): aporte nativo programado a validar na conta, monitoramento pelo Payday e operações assistidas pelo app/PicPay AI. Resgate mensal recorrente não foi encontrado documentado; R$ 1.500 é somente exemplo de reserva, sujeito à dívida real.
+Pedro aceita sobra temporária na carteira após quitar a fatura. Salário fixo, outras entradas e pagamento mensal foram separados no [refinamento do escopo](docs/viabilidade-2026-12-12.md#refinamento-após-explicação-do-titular): aporte nativo programado a validar na conta, monitoramento pelo Payday e operações assistidas pelo app/PicPay AI. A prioridade é quitar a dívida exata no dia 10, de preferência diretamente do Turbinado. Se houver passagem pela carteira, calcular somente o necessário; não adotar retirada fixa de R$ 1.500. Pagamento direto do Turbinado e execução recorrente não foram comprovados.
 
 **Leitura funciona; movimentações não são expostas pelo MCP oficial.** A autorização existente foi reutilizada, quatro consultas reais funcionaram e o catálogo continua com 17 consultas em duas versões MCP. TypeScript e 41 testes passaram.
 
