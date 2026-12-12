@@ -1,5 +1,7 @@
 # Implantação, validação PicPay e custos
 
+> Atualização de 12/12/2026: PR único #11 e nova validação em [relatório de viabilidade](viabilidade-2026-12-12.md). Consultas reais continuam funcionando; operação mista é proposta para aceite. A documentação abaixo preserva o objetivo integral e a investigação anterior.
+
 **Arquitetura planejada: automação sem interface**, em **TypeScript sobre Cloudflare Workers Free**, com **Cron Triggers, D1 Free e Workers Secrets**. Cliente local, motor de aplicação e planejador de fatura implementados em branches de desenvolvimento; nenhum deploy. Integração transacional ainda não comprovada.
 
 ![Diagrama de implantação sem interface](diagramas/diagrama-implantacao.png)

@@ -1,0 +1,95 @@
+{
+  "version": 1,
+  "diagram": "deployment",
+  "title": "Payday · operação mista para validação",
+  "environment": "Windows pessoal · consultas locais, sem deploy",
+  "summary": "Consultas testadas em 12/12/2026. Payday acompanha; Pedro movimenta no app. Carteira zerada e fatura quitada dependem de ação humana.",
+  "nodes": [
+    {
+      "id": "pc",
+      "name": "Computador pessoal",
+      "technology": "Node.js 24"
+    }
+  ],
+  "people": [
+    {
+      "id": "pedro",
+      "name": "Pedro",
+      "responsibility": "Aplica saldo e paga a fatura pelo app; confere o resultado."
+    }
+  ],
+  "instances": [
+    {
+      "id": "client",
+      "parent": "pc",
+      "kind": "container",
+      "name": "Cliente oficial de leitura",
+      "technology": "TypeScript / JavaScript · MCP",
+      "responsibility": "Renova sessão e consulta carteira, cofrinhos e fatura.",
+      "details": "Implementado e testado; execução local sob demanda."
+    },
+    {
+      "id": "store",
+      "parent": "pc",
+      "kind": "container",
+      "role": "database",
+      "name": "Armazenamento protegido",
+      "technology": "Windows DPAPI",
+      "responsibility": "Guarda credenciais e observações no Windows.",
+      "details": "Implementado; dados pessoais fora do Git."
+    },
+    {
+      "id": "monitor",
+      "parent": "pc",
+      "kind": "container",
+      "name": "Monitor de pendências",
+      "responsibility": "Detectará necessidade de aporte e pagamento; aguardará conferência.",
+      "details": "Próxima entrega: rotina recorrente e canal de aviso a definir.",
+      "status": "proposto"
+    }
+  ],
+  "externals": [
+    {
+      "id": "mcp",
+      "name": "MCP oficial PicPay",
+      "technology": "HTTPS / OAuth",
+      "responsibility": "17 consultas expostas; sem aporte, resgate ou pagamento.",
+      "status": "publicado"
+    },
+    {
+      "id": "app",
+      "name": "App oficial PicPay",
+      "responsibility": "Titular executa aportes, resgates e pagamento; programação nativa parcial.",
+      "details": "Confirmar disponibilidade e condições na própria conta."
+    }
+  ],
+  "relationships": [
+    {
+      "from": "client",
+      "to": "mcp",
+      "label": "Consulta com consentimento existente"
+    },
+    {
+      "from": "client",
+      "to": "store",
+      "label": "Protege resultados e sessão"
+    },
+    {
+      "from": "monitor",
+      "to": "client",
+      "label": "Executará consultas e verificações",
+      "status": "proposto"
+    },
+    {
+      "from": "monitor",
+      "to": "pedro",
+      "label": "Indicará ação necessária",
+      "status": "proposto"
+    },
+    {
+      "from": "pedro",
+      "to": "app",
+      "label": "Movimenta e confere no dia devido"
+    }
+  ]
+}

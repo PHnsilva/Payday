@@ -1,22 +1,22 @@
 # Payday
 
-**Automação pessoal sem interface:** carteira PicPay zerada após cada processamento, dinheiro primeiro no Turbinado de 121% do CDI, excedente no Cofrinho do Cartão e fatura Platinum quitada no dia 10.
+**Objetivo de automação pessoal sem interface:** carteira PicPay zerada após cada processamento, dinheiro primeiro no Turbinado de 121% do CDI, excedente no Cofrinho do Cartão e fatura Platinum quitada no dia 10.
 
-## Implementação em andamento — 06/12/2026
+## Situação em 12/12/2026
 
-- [PR #9: cliente próprio MCP/OAuth local](https://github.com/PHnsilva/payday/pull/9): autenticação concluída, quatro consultas reais e renovação automática testadas. Credenciais protegidas por DPAPI; escrita bloqueada. Consentimento e token conferidos; HTTP direto confirma 17 consultas. A ajuda oficial exclui movimentações neste MCP.
-- [PR #10: motor de aplicação e recuperação](https://github.com/PHnsilva/payday/pull/10): TypeScript, diário SQL/D1 e simulação executável; testado localmente, sem escrita bancária ligada.
-- [PR #11: planejamento da fatura](https://github.com/PHnsilva/payday/pull/11): calcula apenas o necessário no dia 10 e bloqueia pendência/duplicidade; executor bancário ainda pendente.
+**Leitura funciona; movimentações não são expostas pelo MCP oficial.** A autorização existente foi reutilizada, quatro consultas reais funcionaram e o catálogo continua com 17 consultas em duas versões MCP. TypeScript e 41 testes passaram.
 
-Os PRs estão empilhados: #7 → #9 → #10 → #11. Não houve merge, deploy ou movimentação. O plugin ChatGPT está conectado, mas três consultas reais retornaram restrição de lista VIP. O cliente próprio autorizado conseguiu consultar os dados e renovar a sessão. Não é necessário reinstalar o plugin.
+[Relatório de viabilidade e proposta mista](docs/viabilidade-2026-12-12.md) · [PDF](docs/viabilidade-2026-12-12.pdf) · [PR consolidado #11](https://github.com/PHnsilva/payday/pull/11) · [Projects](https://github.com/users/PHnsilva/projects/16)
 
-**Ainda falta implementar:** adaptadores transacionais reais, executor/conciliação da fatura e Worker agendado com credenciais cloud. O motor e o planejador estão testados com banco simulado; não há automação bancária em produção. [Estado detalhado](docs/implantacao.md).
+Os PRs #7, #9 e #10 foram substituídos pelo #11, agora contra main; branches e commits preservados. Sem merge ou deploy. O código do motor e planejador é local/simulado; não há executor bancário real.
 
-Para configurar o cliente: `npm.cmd ci --ignore-scripts`, `npm.cmd run picpay -- login` e abrir `http://127.0.0.1:43971/`. [Passos e limites observados](docs/conexao-local.md). Não expor esse servidor na rede nem enviar o endereço de retorno, código ou token pelo chat.
+**Proposta para validar:** Payday consulta e identifica pendências; Pedro aplica/resgata/paga no app. Programação nativa pode reduzir tarefas, mas não comprova varredura de todo crédito nem pagamento automático direto dos cofrinhos para esta modalidade de cartão. Carteira sempre zerada deixa de ser garantia automática neste modo e depende de ação humana. O objetivo original abaixo permanece como referência, com integração transacional bloqueada.
 
-[Regras e casos de uso](docs/casos-de-uso.md) · [Validação da API, tecnologias e custos](docs/implantacao.md) · [PR #7](https://github.com/PHnsilva/payday/pull/7) · [Projects](https://github.com/users/PHnsilva/projects/16)
+Execução disponível: npm.cmd run picpay -- inspect --capabilities para leituras e npm.cmd run observe para snapshot/planejamento protegido. Se a capacidade do Turbinado for desconhecida, o planejamento para; não presume cofrinho cheio. Monitor recorrente e avisos ainda não implementados. Reutilize as credenciais existentes; veja [conexão local](docs/conexao-local.md).
 
-## Escopo inicial
+![Operação mista proposta e responsabilidades](docs/diagramas/operacao-mista.png)
+
+## Objetivo original - integração integral bloqueada
 
 1. Detectar Pix/créditos recebidos e aplicar todo o saldo disponível o quanto antes. Saldo transitório é aceitável durante processamento; sucesso exige carteira R$ 0.
 2. Aportar no **Cofrinho Turbinado 121%** até a capacidade oficial; só o excedente vai ao **Cofrinho do Cartão**.
@@ -54,7 +54,7 @@ Não criar Static Assets, OAuth GitHub, domínio ou API pública de negócios ne
 
 A [matriz de evidências e fontes](docs/implantacao.md) explica cada requisito, a cobertura e os bloqueios. A investigação de 06/12 encontrou conexão oficial gratuita para clientes comuns e funções nativas parciais; ainda falta comprovar um canal que execute todas as regras sem intervenção. Veja a avaliação atualizada no documento de implantação. Não solicitar senha/PIN/token por chat, usar API privada do app ou simular pagamento de loja como se quitasse a própria fatura.
 
-**Painel, lembrete ou execução manual não contam como entrega completa.** Sem suporte transacional suficiente, a implementação completa não deve começar.
+O escopo integral exige suporte transacional. Em 12/12, Pedro autorizou avaliar uma entrega mista; ela está descrita no relatório e não equivale à garantia automática original.
 
 ## Custos
 
@@ -84,7 +84,7 @@ Canônico: `PHnsilva/payday`, privado, com cópia local em `C:\Users\peecs\Docum
 
 | Objetivo | Diagrama e aceite | Issue | Situação em 06/12/2026 |
 |---|---|---|---|
-| Escopo e arquitetura | Implantação PNG + modelos JSON; UC01-UC03 | [#1](https://github.com/PHnsilva/payday/issues/1) / [PR #7](https://github.com/PHnsilva/payday/pull/7) | Escopo aprovado; diagramas refeitos com Nodiagranm. |
+| Escopo e arquitetura | Implantação PNG + modelos JSON; UC01-UC03 | [#1](https://github.com/PHnsilva/payday/issues/1) / [PR #11 consolidado](https://github.com/PHnsilva/payday/pull/11) | Escopo aprovado; diagramas refeitos com Nodiagranm. |
 | Integração da conta comum | Matriz de capacidades e alternativas oficiais | [#3](https://github.com/PHnsilva/payday/issues/3) | Conexão gratuita existe; operação integral autônoma ainda não comprovada. |
 | Aplicar créditos | UC01, CT01, RN01-RN04 | [#5](https://github.com/PHnsilva/payday/issues/5) | Planejado; depende de capacidade e escrita oficiais. |
 | Pagar no dia 10 | UC02, CT02, RN05-RN11 | [#6](https://github.com/PHnsilva/payday/issues/6) | Planejado; avaliar regra nativa pelo tipo de limite. |

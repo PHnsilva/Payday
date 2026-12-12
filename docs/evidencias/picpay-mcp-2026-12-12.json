@@ -1,0 +1,143 @@
+{
+  "checkedAt": "2026-12-12T17:28:49.045Z",
+  "token": {
+    "format": "jwt",
+    "reportedScopes": [
+      "consumer_id",
+      "openid",
+      "piggy_bank.read",
+      "piggy_bank.write",
+      "pix.read",
+      "pix.write",
+      "wallet.read"
+    ],
+    "claimScopes": [
+      "consumer_id",
+      "openid",
+      "piggy_bank.read",
+      "piggy_bank.write",
+      "pix.read",
+      "pix.write",
+      "wallet.read"
+    ],
+    "scopesAgree": true,
+    "issuerMatches": true,
+    "audienceMatches": true,
+    "clientMatches": true,
+    "notExpired": true,
+    "signatureVerifiedLocally": false
+  },
+  "probes": [
+    {
+      "requestedVersion": "2025-06-18",
+      "negotiatedVersion": "2025-06-18",
+      "serverInfo": {
+        "name": "PicPay MCP Gateway",
+        "version": "3.2.4"
+      },
+      "assessment": {
+        "toolCount": 17,
+        "declaredReadOnlyCount": 17,
+        "toolsRequiringContractReview": [],
+        "missingProjectScopes": [],
+        "transactionalStatus": "not_exposed",
+        "writesEnabled": false
+      },
+      "toolNames": [
+        "balance_account_get",
+        "bills_slips_list",
+        "cards_invoice_get",
+        "cards_invoice_summary_get",
+        "cards_invoice_transactions_list",
+        "cards_invoices_list",
+        "cards_list",
+        "investments_list",
+        "open_finance_connected_accounts_list",
+        "open_finance_credit_card_transactions_list",
+        "open_finance_prepaid_balance_get",
+        "open_finance_prepaid_transactions_list",
+        "piggy_list",
+        "pix_contacts_list",
+        "pix_keys_list",
+        "pix_limits_get",
+        "statements_list"
+      ],
+      "observedLimits": {}
+    },
+    {
+      "requestedVersion": "2025-11-25",
+      "negotiatedVersion": "2025-11-25",
+      "serverInfo": {
+        "name": "PicPay MCP Gateway",
+        "version": "3.2.4"
+      },
+      "assessment": {
+        "toolCount": 17,
+        "declaredReadOnlyCount": 17,
+        "toolsRequiringContractReview": [],
+        "missingProjectScopes": [],
+        "transactionalStatus": "not_exposed",
+        "writesEnabled": false
+      },
+      "toolNames": [
+        "balance_account_get",
+        "bills_slips_list",
+        "cards_invoice_get",
+        "cards_invoice_summary_get",
+        "cards_invoice_transactions_list",
+        "cards_invoices_list",
+        "cards_list",
+        "investments_list",
+        "open_finance_connected_accounts_list",
+        "open_finance_credit_card_transactions_list",
+        "open_finance_prepaid_balance_get",
+        "open_finance_prepaid_transactions_list",
+        "piggy_list",
+        "pix_contacts_list",
+        "pix_keys_list",
+        "pix_limits_get",
+        "statements_list"
+      ],
+      "observedLimits": {}
+    }
+  ],
+  "inspection": {
+    "checkedAt": "2026-12-12T17:29:16.105Z",
+    "reads": [
+      {
+        "tool": "balance_account_get",
+        "isError": false,
+        "hasStructuredData": true
+      },
+      {
+        "tool": "piggy_list",
+        "isError": false,
+        "hasStructuredData": true
+      },
+      {
+        "tool": "cards_invoices_list",
+        "isError": false,
+        "hasStructuredData": true
+      },
+      {
+        "tool": "cards_invoice_get",
+        "isError": false,
+        "hasStructuredData": true
+      }
+    ],
+    "observedLimits": {}
+  },
+  "observation": {
+    "mode": "observation_only",
+    "status": "paused",
+    "reason": "Capacidade oficial do Turbinado desconhecida.",
+    "writesEnabled": false
+  },
+  "checks": {
+    "typescript": "passed",
+    "testsPassed": 41,
+    "testsFailed": 0
+  },
+  "financialWritesExecuted": false,
+  "newConsentRequested": false
+}

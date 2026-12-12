@@ -27,6 +27,7 @@ for name, size in [('Title', 23), ('Heading1', 17), ('Heading2', 14), ('Heading3
     styles[name].fontSize = size
     styles[name].leading = size * 1.25
     styles[name].spaceBefore = 12
+    styles[name].keepWithNext = True
 styles.add(ParagraphStyle('CellText', parent=styles['BodyText'], fontSize=8, leading=11, alignment=TA_LEFT, spaceAfter=0))
 
 def inline(text):
@@ -38,7 +39,7 @@ def footer(canvas, doc):
     canvas.saveState()
     canvas.setFont('DocArial', 8)
     canvas.setFillColor(colors.HexColor('#587084'))
-    canvas.drawString(40, 25, 'Payday | documentação de 06/12/2026 | implementação e integração pendentes')
+    canvas.drawString(40, 25, 'Payday | revisão de 12/12/2026 | consultas locais; movimentações não habilitadas')
     canvas.drawRightString(A4[0] - 40, 25, str(doc.page))
     canvas.restoreState()
 
@@ -85,6 +86,6 @@ def export(name):
 if __name__ == '__main__':
     import sys
     for document in sys.argv[1:] or ['implantacao', 'casos-de-uso']:
-        if document not in ['implantacao', 'casos-de-uso', 'conexao-local', 'motor-aplicacao', 'planejamento-fatura']:
+        if document not in ['implantacao', 'casos-de-uso', 'conexao-local', 'motor-aplicacao', 'planejamento-fatura', 'viabilidade-2026-12-12']:
             raise SystemExit('Documento não permitido.')
         export(document)

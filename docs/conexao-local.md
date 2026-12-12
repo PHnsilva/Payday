@@ -1,5 +1,7 @@
 # Cliente próprio PicPay
 
+> Atualização de 12/12/2026: PR único #11 e nova validação em [relatório de viabilidade](viabilidade-2026-12-12.md). Consultas reais continuam funcionando; operação mista é proposta para aceite. A documentação abaixo preserva o objetivo integral e a investigação anterior.
+
 Implementado e testado localmente em 06/12/2026, sem deploy ou movimentações. O cliente acessa diretamente o MCP oficial por HTTP, sem depender do plugin ChatGPT ou de uma IA. Chamadas de escrita continuam bloqueadas.
 
 ## Resultado atual

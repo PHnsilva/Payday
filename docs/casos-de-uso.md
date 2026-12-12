@@ -1,5 +1,7 @@
 # Casos de uso e regras de negócio
 
+> Atualização de 12/12/2026: PR único #11 e nova validação em [relatório de viabilidade](viabilidade-2026-12-12.md). Consultas reais continuam funcionando; operação mista é proposta para aceite. A documentação abaixo preserva o objetivo integral e a investigação anterior.
+
 **Objetivo único:** manter a Carteira PicPay zerada após os processamentos, concentrar o dinheiro no Cofrinho Turbinado de 121% do CDI até seu teto e pagar integralmente a fatura do PicPay Card Platinum no próprio dia 10.
 
 Esta versão substitui as regras anteriores de resgate no dia 9, alvo pelo limite do cartão e aporte no dia 11. Escopo aprovado por Pedro em 06/12/2026; nada foi automatizado.
